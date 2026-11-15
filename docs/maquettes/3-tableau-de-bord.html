@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Maquette V3 — Tableau de bord</title>
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<style>
+body{margin:0;background:#F4F5F0}
+a{color:#0B7A6D}a:hover{color:#075C52}
+</style>
+</head>
+<body>
+<div style="font-family: 'Manrope', sans-serif; color: #111412; background: #F4F5F0; min-height: 100vh; display: flex; flex-wrap: wrap">
+
+<nav aria-label="Menu" style="flex: 0 0 88px; padding: 22px 0; border-right: 1px solid #E1E3DC; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<a href="1-accueil.html" aria-label="Accueil Touurnoi" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px">
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#0B7A6D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7v8h7"/><path d="M3 22h7v-8"/><path d="M17 14h10"/></svg>
+</a>
+<a href="3-tableau-de-bord.html" aria-label="Tableau de bord" aria-current="page" style="width: 48px; height: 48px; border-radius: 14px; background: #0B7A6D; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1.5"/><rect x="10" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="10" width="6" height="6" rx="1.5"/><rect x="10" y="10" width="6" height="6" rx="1.5"/></svg></a>
+<a href="4-tournoi.html" aria-label="Mes tournois" style="width: 48px; height: 48px; border-radius: 14px; color: #5B6160; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7v8h7"/><path d="M3 22h7v-8"/><path d="M17 14h10"/></svg></a>
+<a href="5-creation.html" aria-label="Organiser un tournoi" style="width: 48px; height: 48px; border-radius: 14px; color: #5B6160; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg></a>
+<a href="#" aria-label="Mon profil" style="width: 48px; height: 48px; border-radius: 14px; color: #5B6160; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="6" r="3.2"/><path d="M3 16c.8-3 3.2-4.5 6-4.5s5.2 1.5 6 4.5"/></svg></a>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 36px 40px 48px; display: flex; flex-direction: column; gap: 24px; max-width: 1100px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<h1 style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">Salut Noa</h1>
+<button type="button" aria-label="Notifications, 2 non lues" style="position: relative; width: 48px; height: 48px; border: 1px solid #C9CCC4; border-radius: 999px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111412" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8a5 5 0 0 1 10 0c0 5 2 6 2 6H3s2-1 2-6"/><path d="M8.5 17a1.7 1.7 0 0 0 3 0"/></svg>
+<span style="position: absolute; top: 4px; right: 4px; width: 16px; height: 16px; border-radius: 999px; background: #D6336C; color: #FFFFFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span>
+</button>
+</div>
+
+<section aria-label="Match en cours" style="background: #0B7A6D; color: #FFFFFF; border-radius: 28px; padding: 28px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em">C’EST À VOUS · POSTE 2</span>
+<p style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.02em">Noa_K vs Lina_</p>
+<p style="margin: 0; font-size: 15px; font-weight: 600">Demi-finale · Coupe du BDE</p>
+</div>
+<a href="6-score.html" style="padding: 16px 24px; border-radius: 999px; background: #F4F5F0; color: #111412; text-decoration: none; font-weight: 800; font-size: 15px">Saisir le score</a>
+</section>
+
+<section aria-label="Check-in" style="border: 1px solid #C9CCC4; border-radius: 20px; padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<p style="margin: 0; font-size: 16px"><strong>Open d’échecs</strong> <span style="color: #5B6160">· check-in avant 13h45</span></p>
+<button type="button" style="padding: 12px 20px; border: 1px solid #0B7A6D; border-radius: 999px; background: transparent; color: #0B7A6D; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer">Check-in</button>
+</section>
+
+<section aria-label="Mes statistiques" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border-radius: 20px; padding: 22px">
+<p style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 36px">7</p>
+<p style="margin: 4px 0 0; font-size: 14px; color: #5B6160">Tournois</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 22px">
+<p style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 36px; color: #0B7A6D">18</p>
+<p style="margin: 4px 0 0; font-size: 14px; color: #5B6160">Victoires</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 22px">
+<p style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 36px">9</p>
+<p style="margin: 4px 0 0; font-size: 14px; color: #5B6160">Défaites</p>
+</div>
+</section>
+
+<section aria-labelledby="v3prochains" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="v3prochains" style="margin: 0; font-family: 'Unbounded', sans-serif; font-weight: 600; font-size: 18px">Prochains tournois</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li><a href="4-tournoi.html" style="background: #FFFFFF; border-radius: 16px; padding: 16px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; color: #111412; text-decoration: none"><span><strong>Coupe du BDE</strong> <span style="color: #5B6160">· aujourd’hui</span></span><span style="padding: 5px 11px; border-radius: 999px; background: #FCE4EC; color: #A61E4D; font-size: 13px; font-weight: 800">En cours</span></a></li>
+<li><a href="4-tournoi.html" style="background: #FFFFFF; border-radius: 16px; padding: 16px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; color: #111412; text-decoration: none"><span><strong>Open d’échecs</strong> <span style="color: #5B6160">· dim. 18 oct.</span></span><span style="padding: 5px 11px; border-radius: 999px; background: #DDF3EE; color: #075C52; font-size: 13px; font-weight: 800">Check-in</span></a></li>
+<li><a href="4-tournoi.html" style="background: #FFFFFF; border-radius: 16px; padding: 16px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; color: #111412; text-decoration: none"><span><strong>Ping-pong</strong> <span style="color: #5B6160">· jeu. 22 oct.</span></span><span style="padding: 5px 11px; border-radius: 999px; background: #E7E9E3; color: #3A3F3C; font-size: 13px; font-weight: 800">Attente n°2</span></a></li>
+</ul>
+</section>
+</main>
+</div>
+</body>
+</html>
