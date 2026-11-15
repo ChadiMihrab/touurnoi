@@ -1,0 +1,1694 @@
+/*
+ * Touurnoi — feuille de style unique.
+ * Les valeurs (couleurs, tailles, marges, rayons) sont reprises telles quelles
+ * des maquettes V3 (docs/maquettes). Elles sont regroupées en variables
+ * pour pouvoir changer la charte à un seul endroit.
+ *
+ * Plan : 1. Variables  2. Base  3. En-têtes et pied de page  4. Boutons
+ *        5. Éléments communs  6. Accueil  7. Connexion  8. Espace connecté
+ *        9. Page tournoi et tableau  10. Création de tournoi  11. Saisie du score
+ *        12. Pages sans maquette  13. Responsive (tablette et mobile)
+ */
+
+/* =========================================================
+   1. Variables
+   ========================================================= */
+:root {
+  --fond: #F4F5F0;
+  --surface: #FFFFFF;
+  --encre: #111412;
+  --encre-2: #3A3F3C;
+  --gris: #5B6160;
+  --gris-clair: #6E746F;
+  --trait: #E1E3DC;
+  --trait-fort: #C3C7BE;
+  --bord-champ: #C9CCC4;
+  --piste: #E7E9E3;
+  --accent: #0B7A6D;
+  --accent-fonce: #075C52;
+  --accent-doux: #DDF3EE;
+  --accent-inactif: #9FC9C1;
+  --direct: #D6336C;
+  --direct-fonce: #A61E4D;
+  --direct-doux: #FCE4EC;
+  --police-titre: 'Unbounded', sans-serif;
+  --police-texte: 'Manrope', sans-serif;
+}
+
+/* =========================================================
+   2. Base
+   ========================================================= */
+body {
+  margin: 0;
+  background: var(--fond);
+  font-family: var(--police-texte);
+  color: var(--encre);
+}
+a { color: var(--accent); }
+a:hover { color: var(--accent-fonce); }
+
+/* Contour visible au clavier (accessibilité) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Lien « Aller au contenu » : invisible tant qu'on n'arrive pas dessus au clavier */
+.lien-evitement {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--encre);
+  color: #FFFFFF;
+  font-weight: 800;
+  text-decoration: none;
+}
+.lien-evitement:focus { top: 12px; color: #FFFFFF; }
+
+/* Texte lu par les lecteurs d'écran mais masqué à l'écran */
+.visuellement-cache {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Conteneur racine d'une page publique */
+.page {
+  background: var(--fond);
+  min-height: 100vh;
+}
+
+/* Largeur maximale commune aux pages publiques */
+.conteneur {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   3. En-têtes et pied de page
+   ========================================================= */
+.entete { border-bottom: 1px solid var(--trait); }
+.entete__interieur {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+/* En-tête de la création de tournoi : pas de largeur maximale */
+.entete--large {
+  padding: 18px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--encre);
+}
+.logo:hover { color: var(--encre); }
+.logo__texte {
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 20px;
+}
+/* Seule la maquette 1 (en-tête avec navigation) resserre légèrement le logo */
+.entete--menu .logo__texte { letter-spacing: -0.01em; }
+.logo--simple { display: inline-flex; }
+
+.nav-principale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.nav-principale a { color: var(--encre); text-decoration: none; }
+.nav-principale a:hover,
+.nav-principale a[aria-current="page"] { color: var(--accent); }
+
+.entete__actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.lien-connexion {
+  padding: 12px 16px;
+  color: var(--encre);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+.lien-connexion:hover { color: var(--accent); }
+
+/* Bouton du menu mobile : caché sur ordinateur */
+.bouton-menu { display: none; }
+
+.pied { border-top: 1px solid var(--trait); }
+.pied__interieur {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--gris);
+}
+.pied__liens { display: flex; flex-wrap: wrap; gap: 20px; }
+.pied__liens a { color: var(--gris); }
+.pied__liens a:hover { color: var(--encre); }
+
+/* =========================================================
+   4. Boutons
+   Toujours en forme de pilule. La taille dépend de l'endroit,
+   comme dans les maquettes.
+   ========================================================= */
+.btn {
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+.btn-primaire { background: var(--accent); color: #FFFFFF; }
+.btn-primaire:hover { background: var(--accent-fonce); color: #FFFFFF; }
+.btn-contour {
+  border: 1px solid var(--trait-fort);
+  background: transparent;
+  color: var(--encre);
+  font-weight: 600;
+}
+.btn-contour:hover { border-color: var(--encre); color: var(--encre); }
+.btn-clair { background: var(--fond); color: var(--encre); }
+.btn-clair:hover { background: #FFFFFF; color: var(--encre); }
+.btn-contour-accent {
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+.btn-contour-accent:hover { background: var(--accent-doux); color: var(--accent-fonce); }
+.btn-sombre { background: var(--encre); color: #FFFFFF; }
+.btn-sombre:hover { background: #000000; color: #FFFFFF; }
+.btn-danger { border: 1px solid var(--direct-fonce); background: transparent; color: var(--direct-fonce); }
+.btn-danger:hover { background: var(--direct-doux); color: var(--direct-fonce); }
+.btn-texte {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+}
+.btn-texte:hover { color: var(--accent-fonce); text-decoration: underline; }
+.btn[disabled],
+.btn[aria-disabled="true"] { cursor: not-allowed; }
+
+/* Tailles */
+.btn--s { padding: 12px 18px; font-size: 15px; }   /* « Créer un tournoi » de l'en-tête */
+.btn--m { padding: 15px 26px; font-size: 15px; }   /* « Rechercher », « Continuer » */
+.btn--l { padding: 17px 26px; font-size: 16px; }   /* boutons de l'accueil */
+.btn--bloc { display: block; width: 100%; box-sizing: border-box; }
+
+/* Bouton rond avec seulement une icône (plein écran, notifications…) */
+.btn-icone {
+  position: relative;
+  box-sizing: border-box; /* 48 px bordure comprise, que ce soit un <a> ou un <button> */
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--trait-fort);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--encre);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-icone:hover { border-color: var(--encre); }
+
+/* =========================================================
+   5. Éléments communs
+   ========================================================= */
+
+/* Pastille d'état (LIVE, En cours, Check-in…) */
+.pastille {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.pastille--direct { background: var(--direct-doux); color: var(--direct-fonce); }
+.pastille--accent { background: var(--accent-doux); color: var(--accent-fonce); }
+.pastille--gris { background: var(--piste); color: var(--encre-2); }
+
+/* Badge LIVE avec son point rouge */
+.badge-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--direct-doux);
+  color: var(--direct-fonce);
+  font-size: 13px;
+  font-weight: 800;
+}
+.badge-statut {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.badge-statut--accent { background: var(--accent-doux); color: var(--accent-fonce); }
+.badge-statut--gris { background: var(--piste); color: var(--encre-2); }
+
+/* Petit libellé en capitales (nom du jeu, titres de bloc) */
+.surtitre {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.surtitre--gris { color: var(--gris); }
+
+/* Barre de remplissage d'un tournoi */
+.remplissage { display: flex; align-items: center; gap: 12px; }
+.remplissage__piste { flex: 1; height: 6px; background: var(--piste); border-radius: 999px; }
+.remplissage__barre { height: 6px; background: var(--accent); border-radius: 999px; }
+.remplissage__texte { font-size: 14px; font-weight: 800; }
+
+/* Carte d'un tournoi (accueil et liste) */
+.carte-tournoi {
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--encre);
+  text-decoration: none;
+}
+.carte-tournoi:hover { color: var(--encre); border-color: var(--trait-fort); }
+.carte-tournoi__nom { font-family: var(--police-titre); font-weight: 600; font-size: 20px; }
+.carte-tournoi__infos { font-size: 15px; color: var(--gris); }
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+/* Champs de formulaire */
+.groupe { display: flex; flex-direction: column; gap: 8px; }
+.etiquette { font-size: 13px; font-weight: 800; color: var(--gris); }
+.etiquette--espacee { letter-spacing: 0.08em; }
+.champ {
+  padding: 15px 16px;
+  border: 1px solid var(--bord-champ);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--encre);
+  font: inherit;
+  font-size: 16px;
+}
+.champ--gris { background: var(--fond); }
+.champ:focus { border-color: var(--accent); }
+textarea.champ { min-height: 110px; resize: vertical; line-height: 1.5; }
+.aide { margin: 0; font-size: 13px; color: var(--gris); }
+.case-a-cocher {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--encre-2);
+}
+.case-a-cocher input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent); flex: none; }
+
+/* Messages (erreurs, confirmations) */
+.message {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.message--erreur { background: var(--direct-doux); color: var(--direct-fonce); }
+.message--succes { background: var(--accent-doux); color: var(--accent-fonce); }
+.message--info { background: var(--piste); color: var(--encre-2); }
+.message ul { margin: 0; padding-left: 18px; }
+
+/* Notification éphémère en bas de l'écran */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 50;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  box-sizing: border-box;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--encre);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  transition: opacity .3s, transform .3s;
+}
+.toast--erreur { background: var(--direct-fonce); }
+.toast--cache { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
+
+/* Bloc blanc générique */
+.bloc {
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 24px;
+}
+.bloc--bord { border: 1px solid var(--trait); }
+.bloc__titre {
+  margin: 0 0 16px;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: 18px;
+}
+.bloc > .aide { margin-bottom: 16px; line-height: 1.5; }
+
+/* État vide (aucun résultat…) */
+.vide {
+  padding: 32px 24px;
+  border: 1px dashed var(--trait-fort);
+  border-radius: 20px;
+  text-align: center;
+  color: var(--gris);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.vide strong { display: block; margin-bottom: 4px; color: var(--encre); font-size: 16px; }
+
+/* Tableau de données (administration, gestion) */
+/* position: relative garde à l'intérieur les textes .visuellement-cache (en absolute) : sinon la page déborde */
+.defilement { overflow-x: auto; position: relative; }
+.tableau-donnees {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border-radius: 20px;
+  overflow: hidden;
+  font-size: 15px;
+}
+.tableau-donnees th {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--trait);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--gris);
+  text-transform: uppercase;
+}
+.tableau-donnees td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--trait);
+  vertical-align: middle;
+}
+.tableau-donnees tr:last-child td { border-bottom: 0; }
+.tableau-donnees .num { text-align: right; }
+.actions-ligne { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.formulaire-ligne { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
+.champ--petit { padding: 9px 12px; border-radius: 10px; font-size: 15px; }
+.btn--xs { padding: 9px 14px; font-size: 14px; }
+
+/* Onglets en forme de pilules (page tournoi, listes) */
+.onglets { display: flex; flex-wrap: wrap; gap: 8px; }
+.onglet {
+  /* flex pour centrer le texte verticalement, comme dans un bouton */
+  display: flex;
+  align-items: center;
+  padding: 10px 18px;
+  border: 1px solid var(--bord-champ);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--encre-2);
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.onglet:hover { border-color: var(--encre); color: var(--encre); }
+.onglet[aria-current="page"],
+.onglet--actif {
+  border: 0;
+  background: var(--encre);
+  color: #FFFFFF;
+  font-weight: 800;
+}
+.onglet[aria-current="page"]:hover { color: #FFFFFF; }
+
+/* Erreur sous un champ de formulaire */
+.erreur-champ { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--direct-fonce); }
+.champ[aria-invalid="true"] { border-color: var(--direct-fonce); }
+.etiquette__facultatif { font-weight: 600; letter-spacing: 0; }
+/* Groupe de boutons radio (fieldset sans cadre) */
+.groupe--sans-cadre { margin: 0; padding: 0; border: 0; min-width: 0; }
+.groupe--sans-cadre legend { padding: 0; margin-bottom: 8px; }
+
+/* Lien secondaire (Signaler…) */
+.lien-discret { font-size: 14px; font-weight: 600; color: var(--gris); }
+.lien-discret:hover { color: var(--direct-fonce); }
+
+/* Liste à puces de règles ou d'explications */
+.regles { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--encre-2); }
+
+/* =========================================================
+   6. Accueil
+   ========================================================= */
+.hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 40px 64px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+  align-items: center;
+}
+.hero__texte {
+  flex: 1 1 500px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.hero__titre {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 62px;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.hero__titre span { color: var(--accent); }
+.hero__accroche { margin: 0; font-size: 19px; color: var(--gris); }
+.hero__boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Aperçu du tableau à droite du titre */
+.apercu-direct {
+  flex: 1 1 400px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: 24px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.apercu-direct__haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.apercu-direct__nom { margin: 0; font-weight: 800; font-size: 17px; }
+.apercu-direct__grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: center;
+}
+.apercu-direct__colonne { display: flex; flex-direction: column; gap: 12px; }
+/* Ici les boîtes prennent la largeur de leur colonne : pas de width: 100 % (sinon la bordure de 2 px déborde) */
+.apercu-direct .match { width: auto; }
+
+/* Barre de recherche en pilule */
+.section-recherche {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px 64px;
+}
+.recherche {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  padding: 8px 8px 8px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+/* Sur ordinateur, le groupe « libellé + champ » ne change rien à la mise en page */
+.recherche__groupe { display: contents; }
+.recherche__etiquette { font-size: 13px; font-weight: 800; color: var(--gris); }
+.recherche__champ {
+  min-width: 0;
+  padding: 14px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--encre);
+  font: inherit;
+  font-size: 16px;
+}
+.recherche__champ--jeu { flex: 1 1 200px; }
+.recherche__champ--ville { flex: 1 1 140px; }
+.recherche__champ:focus { outline: none; }
+.recherche:focus-within { border-color: var(--accent); }
+
+/* Section « À venir » */
+.section-a-venir {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.titre-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.titre-section h2 {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 28px;
+}
+.titre-section a { font-weight: 800; font-size: 15px; }
+
+/* Les trois étapes */
+.section-etapes {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px 72px;
+}
+.etapes-accueil {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+.etapes-accueil li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--trait);
+  border-radius: 20px;
+}
+.etapes-accueil__numero {
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 32px;
+  color: var(--accent);
+}
+.etapes-accueil__texte { font-weight: 800; font-size: 18px; }
+
+/* =========================================================
+   7. Connexion, inscription, mot de passe
+   ========================================================= */
+.page-auth {
+  background: var(--fond);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.page-auth__entete { padding: 22px 40px; }
+.page-auth__contenu {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.carte-auth {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: 28px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.carte-auth h1 {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+}
+.carte-auth__intro { margin: -8px 0 0; font-size: 15px; line-height: 1.5; color: var(--gris); }
+.formulaire-auth { margin: 0; display: flex; flex-direction: column; gap: 16px; }
+.lien-oubli { align-self: flex-end; font-size: 14px; font-weight: 600; }
+.bouton-auth { padding: 17px; font-size: 16px; }
+.carte-auth__bas { margin: 0; text-align: center; font-size: 15px; color: var(--gris); }
+.carte-auth__bas a { font-weight: 800; }
+.page-auth__pied { margin: 0; padding: 24px; text-align: center; font-size: 14px; }
+.page-auth__pied a { color: var(--gris); }
+.page-auth__pied a:hover { color: var(--encre); }
+.choix-role { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.choix-role label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 13px 14px;
+  border: 1px solid var(--bord-champ);
+  border-radius: 14px;
+  background: var(--fond);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.choix-role label:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.choix-role input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+/* « Association » seulement pour un compte organisateur (sans JavaScript, grâce à :has) */
+.formulaire-auth:has(#role-joueur:checked) [data-pour-organisateur] { display: none; }
+
+/* Comptes de démonstration (ajout pour la démo) : en haut à droite, sans décaler la page */
+.page-auth__entete { position: relative; }
+.demo-comptes { position: absolute; top: 22px; right: 40px; z-index: 30; font-size: 13px; }
+.demo-comptes summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 6px 14px;
+  border: 1px solid var(--trait-fort);
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--gris);
+}
+.demo-comptes summary::-webkit-details-marker { display: none; }
+.demo-comptes summary:hover,
+.demo-comptes[open] summary { border-color: var(--encre); color: var(--encre); }
+.demo-comptes__contenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 290px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--trait);
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(17, 20, 18, 0.12);
+  color: var(--encre-2);
+  line-height: 1.45;
+}
+.demo-comptes__contenu p { margin: 0 0 10px; }
+.demo-comptes__contenu ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.demo-comptes__contenu li { display: flex; flex-direction: column; }
+.demo-comptes__contenu li span { color: var(--gris); }
+
+/* =========================================================
+   8. Espace connecté (tableau de bord, profil, administration)
+   ========================================================= */
+.espace {
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+}
+.rail {
+  flex: 0 0 88px;
+  padding: 22px 0;
+  border-right: 1px solid var(--trait);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.rail__logo {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.rail__lien {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--gris);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rail__lien:hover { background: var(--piste); color: var(--encre); }
+.rail__lien[aria-current="page"] { background: var(--accent); color: #FFFFFF; }
+.rail__bas { margin-top: auto; }
+.rail__bas form { margin: 0; }
+.rail__bas button.rail__lien {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+.rail__bas button.rail__lien:hover { background: var(--direct-doux); color: var(--direct-fonce); }
+
+.espace-contenu {
+  flex: 999 1 560px;
+  min-width: 0;
+  padding: 36px 40px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1100px;
+}
+.espace-haut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.espace-haut h1 {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 34px;
+  letter-spacing: -0.02em;
+}
+.espace-haut__actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.cloche { border-color: var(--bord-champ); text-decoration: none; }
+.cloche__nombre {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--direct);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Carte verte du match en cours */
+.carte-match {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-radius: 28px;
+  padding: 28px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.carte-match__texte { display: flex; flex-direction: column; gap: 8px; }
+.carte-match__surtitre { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.carte-match__titre {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+}
+.carte-match__sous-titre { margin: 0; font-size: 15px; font-weight: 600; }
+.carte-match .btn-clair { padding: 16px 24px; font-size: 15px; }
+
+/* Bandeau de check-in */
+.bandeau {
+  border: 1px solid var(--bord-champ);
+  border-radius: 20px;
+  padding: 18px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.bandeau p { margin: 0; font-size: 16px; }
+.bandeau__detail { color: var(--gris); }
+.bandeau form { margin: 0; }
+.bandeau .btn-contour-accent { padding: 12px 20px; font-size: 15px; }
+
+/* Chiffres clés */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.chiffre { background: var(--surface); border-radius: 20px; padding: 22px; }
+.chiffre__valeur {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 36px;
+}
+.chiffre__valeur--accent { color: var(--accent); }
+.chiffre__libelle { margin: 4px 0 0; font-size: 14px; color: var(--gris); }
+
+/* Liste « Prochains tournois » */
+.liste-section { display: flex; flex-direction: column; gap: 12px; }
+.liste-section h2 {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: 18px;
+}
+.liste-lignes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ligne {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--encre);
+  text-decoration: none;
+}
+a.ligne:hover { color: var(--encre); box-shadow: inset 0 0 0 1px var(--trait-fort); }
+.ligne__detail { color: var(--gris); }
+.ligne__droite { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ligne form { margin: 0; }
+
+/* Notifications */
+.notification {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  color: var(--encre);
+  text-decoration: none;
+}
+.notification:hover { color: var(--encre); box-shadow: inset 0 0 0 1px var(--trait-fort); }
+.notification__point { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 999px; background: var(--piste); }
+.notification--non-lue .notification__point { background: var(--direct); }
+.notification--non-lue .notification__message { font-weight: 800; }
+.notification__message { margin: 0; font-size: 15px; line-height: 1.45; }
+.notification__date { margin: 4px 0 0; font-size: 13px; color: var(--gris); }
+
+/* Formulaires dans l'espace connecté */
+.formulaire { margin: 0; display: flex; flex-direction: column; gap: 18px; }
+.grille-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.actions--entre { justify-content: space-between; }
+
+/* Ligne d'information sous le titre (gestion, profil) */
+.intro-espace { margin: -12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; font-size: 15px; color: var(--gris); }
+.carte-match--alerte { background: var(--direct-fonce); }
+.chiffre__sur { font-size: 20px; color: var(--gris-clair); }
+.bandeau--actions .actions { gap: 8px; }
+
+/* Historique du profil */
+.historique { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.historique li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--trait);
+  font-size: 15px;
+}
+.historique li:last-child { padding-bottom: 0; border-bottom: 0; }
+.historique a { color: var(--encre); text-decoration: none; }
+.historique a:hover { color: var(--accent); }
+.historique .pastille { margin-left: auto; }
+
+/* =========================================================
+   9. Page d'un tournoi et tableau des matchs
+   ========================================================= */
+.contenu-tournoi {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 40px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.tete-tournoi {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+.tete-tournoi__texte { display: flex; flex-direction: column; gap: 12px; }
+.tete-tournoi__badges { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tete-tournoi h1 {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 46px;
+  letter-spacing: -0.03em;
+}
+.tete-tournoi__infos { margin: 0; font-size: 16px; color: var(--gris); }
+.tete-tournoi__boutons { display: flex; flex-wrap: wrap; gap: 10px; }
+.tete-tournoi__boutons form { margin: 0; }
+.btn-partager { padding: 13px 20px; font-size: 15px; }
+
+.corps-tournoi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+.panneau {
+  flex: 999 1 640px;
+  min-width: 0;
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 28px;
+}
+.panneau__bas { margin: 16px 0 0; font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.encart {
+  flex: 1 1 260px;
+  min-width: 0;
+  background: var(--accent);
+  color: #FFFFFF;
+  border-radius: 28px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.encart h2 { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.encart__titre {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+.encart__texte { margin: 0; font-size: 15px; font-weight: 600; }
+.encart a { color: #FFFFFF; }
+.encart form { margin: 0; }
+.encart__bouton { align-self: flex-start; margin-top: 8px; padding: 12px 20px; font-size: 15px; }
+.encart a.encart__bouton { color: var(--encre); }
+.encart__statut { margin: 6px 0 0; font-size: 15px; font-weight: 800; }
+.encart .btn-texte.encart__lien { padding: 0; font-size: 14px; color: #FFFFFF; text-decoration: underline; }
+.encart__description { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--encre-2); }
+/* Colonne de droite : un ou deux encarts empilés */
+/* 312 px = les 260 px de l'encart de la maquette + ses 2 × 26 px de marge intérieure */
+.colonne-tournoi { flex: 1 1 312px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.colonne-tournoi .encart { flex: none; }
+.encart--blanc { background: var(--surface); color: var(--encre); }
+.encart--blanc h2 { color: var(--gris); }
+.encart--blanc a { color: var(--accent); }
+.encart__liste { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+.encart__liste li { display: flex; justify-content: space-between; gap: 12px; }
+.encart__liste span:first-child { color: var(--gris); }
+
+/* --- Tableau à élimination ---
+   Une colonne de 220 px par tour, reliée à la suivante par une colonne de 48 px.
+   La hauteur d'un emplacement double à chaque tour (116, 232, 464 px…). */
+.tableau-defile { overflow-x: auto; position: relative; }
+.tableau { display: flex; }
+.tableau__tour { width: 220px; flex: none; }
+.tableau__titre {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--gris);
+  text-transform: uppercase;
+}
+.tableau__cases { display: flex; flex-direction: column; }
+.tableau__case { display: flex; align-items: center; }
+.tableau__liens { width: 48px; flex: none; position: relative; margin-top: 21px; }
+.tableau__crochet {
+  position: absolute;
+  left: 0;
+  width: 24px;
+  box-sizing: border-box;
+  border: 2px solid var(--trait-fort);
+  border-left: 0;
+  border-radius: 0 8px 8px 0;
+}
+.tableau__trait {
+  position: absolute;
+  left: 24px;
+  width: 24px;
+  border-top: 2px solid var(--trait-fort);
+}
+
+/* Tableau des perdants (double élimination) : colonnes simples, sans traits */
+.tableau--simple { gap: 24px; }
+.tableau--simple .tableau__cases { gap: 12px; }
+.tableau-finale { max-width: 220px; }
+
+/* Boîte d'un match */
+.match {
+  width: 100%;
+  background: var(--fond);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 15px;
+}
+.match__ligne {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 14px;
+}
+.match__titre {
+  margin: 0;
+  padding: 8px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.match__ligne--gagnant { background: var(--accent-doux); color: var(--accent-fonce); font-weight: 800; }
+.match__ligne--perdant { color: var(--gris); }
+.match__ligne--inconnu { color: var(--gris); }
+/* Match en train de se jouer */
+.match--en-cours {
+  border: 2px solid var(--accent);
+  background: transparent;
+}
+.match--en-cours .match__ligne { padding: 10px 14px; font-weight: 600; }
+.match--en-cours .match__ligne + .match__ligne { border-top: 1px solid var(--trait); }
+.match__etat {
+  margin: 0;
+  padding: 6px 14px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.match--litige { border-color: var(--direct-fonce); }
+.match--litige .match__etat { background: var(--direct-fonce); }
+/* Match à venir */
+.match--a-venir {
+  border: 1px dashed var(--trait-fort);
+  background: transparent;
+}
+.match--a-venir .match__ligne + .match__ligne { border-top: 1px dashed var(--trait-fort); }
+.match__tiret { color: var(--gris); }
+/* Les deux joueurs sont encore inconnus */
+.match--inconnu {
+  border: 1px dashed var(--trait-fort);
+  background: transparent;
+  padding: 22px 14px;
+  text-align: center;
+  font-size: 26px;
+  color: var(--gris-clair);
+}
+
+/* Version liste du tableau (lecteurs d'écran, petits écrans) */
+.liste-tours { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px; }
+.liste-tours h3 { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: var(--gris); text-transform: uppercase; }
+.liste-tours ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.liste-tours li li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--fond);
+  font-size: 15px;
+}
+
+/* Poules */
+.poules { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.poule h3 { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: var(--gris); text-transform: uppercase; }
+.poule .tableau-donnees { min-width: 0; background: var(--fond); }
+.poule__matchs { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.poule__matchs li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; background: var(--fond); }
+
+.sous-titre-tableau { margin: 28px 0 12px; font-family: var(--police-titre); font-weight: 600; font-size: 16px; }
+.sous-titre-tableau:first-child { margin-top: 0; }
+
+/* Liste des joueurs et des résultats */
+.liste-joueurs { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.liste-joueurs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--fond);
+  font-size: 15px;
+}
+.liste-joueurs__nom { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.liste-joueurs__tete {
+  min-width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--gris);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.liste-joueurs--attente li { background: transparent; border: 1px dashed var(--trait-fort); }
+.resume-tournoi { margin: 0 0 18px; font-size: 15px; color: var(--gris); }
+.texte-description { margin: 0; max-width: 680px; font-size: 15px; line-height: 1.6; color: var(--encre-2); }
+.resultats { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.resultats li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--fond);
+  font-size: 15px;
+}
+.resultats__tour { color: var(--gris); font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.podium { margin: 0 0 18px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.podium li { padding: 18px; border-radius: 18px; background: var(--fond); }
+.podium__rang { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; }
+.podium__nom { display: block; margin-top: 6px; font-family: var(--police-titre); font-weight: 800; font-size: 20px; }
+
+/* Mode grand écran (bouton plein écran) */
+.corps-tournoi:fullscreen { background: var(--fond); padding: 32px; overflow: auto; }
+
+/* =========================================================
+   10. Création d'un tournoi
+   ========================================================= */
+.contenu-creation {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 40px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.haut-creation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.haut-creation h1 {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 36px;
+  letter-spacing: -0.02em;
+}
+.etapes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.etapes li { padding: 8px 14px; border-radius: 999px; }
+.etapes__faite { background: var(--accent-doux); color: var(--accent-fonce); }
+.etapes__faite a { color: inherit; text-decoration: none; }
+.etapes__courante { background: var(--accent); color: #FFFFFF; }
+.etapes__a-faire { border: 1px solid var(--bord-champ); color: var(--gris); }
+.etapes__a-faire a { color: inherit; text-decoration: none; }
+.bouton-fermer {
+  box-sizing: content-box; /* comme le lien de la maquette : 44 px + 1 px de bordure de chaque côté */
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--trait-fort);
+  border-radius: 999px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--encre);
+  cursor: pointer;
+  font: inherit;
+}
+.bouton-fermer:hover { border-color: var(--encre); }
+.entete--large form { margin: 0; }
+
+.corps-creation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+.formulaire-creation {
+  flex: 999 1 560px;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.formulaire-creation fieldset { margin: 0; padding: 0; border: 0; }
+.legende {
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--gris);
+  text-transform: uppercase;
+}
+/* Cartes de choix du format */
+.choix-format {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.choix-format label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--bord-champ);
+  border-radius: 20px;
+  background: var(--surface);
+  cursor: pointer;
+}
+/* La carte cochée prend une bordure verte de 2 px (comme la maquette) */
+.choix-format label:has(input:checked) { border: 2px solid var(--accent); }
+.choix-format input { width: 18px; height: 18px; accent-color: var(--accent); }
+.choix-format--deux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choix-format__titre { font-weight: 800; font-size: 17px; }
+.choix-format__aide { font-size: 14px; color: var(--gris); }
+
+.placement { display: flex; flex-direction: column; gap: 10px; }
+.placement .legende { margin-bottom: 10px; }
+.placement__choix { display: flex; flex-wrap: wrap; gap: 10px; }
+.placement__choix label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 18px;
+  border: 1px solid var(--bord-champ);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+.placement__choix label:has(input:checked) { border: 2px solid var(--accent); }
+.placement__choix input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.actions-creation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+}
+.btn-retour { padding: 15px 22px; font-size: 15px; }
+
+.apercu {
+  flex: 1 1 260px;
+  min-width: 0;
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.apercu h2 { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--gris); text-transform: uppercase; }
+.apercu__nom { margin: 0; font-family: var(--police-titre); font-weight: 600; font-size: 20px; }
+.apercu__infos { margin: 0; font-size: 15px; color: var(--gris); }
+.apercu__chiffres { display: flex; gap: 10px; padding-top: 6px; }
+.apercu__chiffre { flex: 1; background: var(--fond); border-radius: 14px; padding: 14px; }
+.apercu__chiffre p:first-child { margin: 0; font-family: var(--police-titre); font-weight: 800; font-size: 22px; }
+.apercu__chiffre p:last-child { margin: 2px 0 0; font-size: 13px; color: var(--gris); }
+.apercu__vide { color: var(--gris-clair); }
+
+/* =========================================================
+   11. Saisie du score (écran pensé pour le téléphone)
+   ========================================================= */
+.ecran-mobile {
+  max-width: 440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  box-sizing: border-box;
+  background: var(--fond);
+  display: flex;
+  flex-direction: column;
+}
+.ecran-mobile__entete { padding: 20px; display: flex; align-items: center; gap: 12px; }
+.bouton-retour {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--trait-fort);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--encre);
+  flex: none;
+}
+.bouton-retour:hover { border-color: var(--encre); color: var(--encre); }
+.ecran-mobile__titre { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--gris); text-transform: uppercase; }
+.ecran-mobile__principal { flex: 1; display: flex; flex-direction: column; }
+.saisie__titre { margin: 0; font-family: var(--police-titre); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; }
+.saisie__intro { margin: 0; font-size: 15px; line-height: 1.5; color: var(--gris); }
+.saisie {
+  flex: 1;
+  margin: 0;
+  padding: 8px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.joueur-score {
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.joueur-score__nom { margin: 0; font-family: var(--police-titre); font-weight: 800; font-size: 20px; }
+.joueur-score__role { margin: 4px 0 0; font-size: 13px; color: var(--gris); }
+.compteur { display: flex; align-items: center; gap: 12px; }
+.compteur__moins,
+.compteur__plus {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+.compteur__moins { border: 1px solid var(--trait-fort); background: transparent; color: var(--encre); }
+.compteur__plus { border: 0; background: var(--accent); color: #FFFFFF; font-weight: 800; }
+.compteur__moins:hover { border-color: var(--encre); }
+.compteur__plus:hover { background: var(--accent-fonce); }
+.compteur__valeur {
+  width: 40px;
+  text-align: center;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 40px;
+  color: var(--accent);
+}
+/* Le chiffre est un champ : modifiable au clavier, et sans JavaScript */
+input.compteur__valeur {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  line-height: normal;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+input.compteur__valeur::-webkit-outer-spin-button,
+input.compteur__valeur::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.saisie__vs {
+  margin: 0;
+  text-align: center;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--gris-clair);
+}
+.saisie__resultat { margin: 4px 0 0; text-align: center; font-size: 16px; font-weight: 800; }
+.saisie__bas { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.bouton-envoyer { padding: 18px; font-size: 17px; }
+.bouton-envoyer:disabled { background: var(--accent-inactif); }
+.saisie__note { margin: 0; text-align: center; font-size: 13px; color: var(--gris); }
+.saisie__lien { text-align: center; font-size: 14px; font-weight: 600; padding: 8px; }
+
+/* Écrans d'état : envoyé, à confirmer, litige… */
+.etat-score {
+  flex: 1;
+  margin: 0;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+.etat-score__icone {
+  width: 80px;
+  height: 80px;
+  border-radius: 999px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+}
+.etat-score__icone--alerte { background: var(--direct-fonce); }
+.etat-score__icone--attente { background: var(--piste); color: var(--encre-2); }
+.etat-score h2 { margin: 0; font-family: var(--police-titre); font-weight: 800; font-size: 26px; }
+.etat-score__score { margin: 0; font-size: 22px; font-weight: 800; }
+.etat-score__citation { margin: 0; padding: 14px 16px; border-radius: 16px; background: var(--surface); font-size: 15px; line-height: 1.5; color: var(--encre-2); }
+.etat-score__texte { margin: 0; font-size: 15px; color: var(--gris); }
+.etat-score .btn-sombre { margin-top: 12px; padding: 16px 26px; font-size: 16px; }
+.etat-score .btn-texte { padding: 12px; font-size: 15px; }
+.etat-score form { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.etat-score__boutons { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.etat-score details { width: 100%; text-align: left; }
+.etat-score summary { cursor: pointer; text-align: center; font-weight: 600; color: var(--direct-fonce); list-style: none; padding: 12px; }
+.etat-score summary::-webkit-details-marker { display: none; }
+
+/* =========================================================
+   12. Pages sans maquette (listes, gestion, administration)
+   ========================================================= */
+.contenu-liste {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 40px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.titre-page {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 40px;
+  letter-spacing: -0.03em;
+}
+.intro-page { margin: -16px 0 0; font-size: 16px; color: var(--gris); }
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.compteur-resultats { margin: 0; font-size: 15px; color: var(--gris); }
+.contenu-etroit { max-width: 760px; }
+.recherche--compacte { max-width: 720px; }
+
+.texte-legal { max-width: 760px; font-size: 16px; line-height: 1.65; color: var(--encre-2); }
+.texte-legal h2 { margin: 32px 0 8px; font-family: var(--police-titre); font-weight: 600; font-size: 20px; color: var(--encre); }
+.texte-legal ul { padding-left: 20px; }
+
+.erreur-page { text-align: center; align-items: center; padding-top: 96px; padding-bottom: 120px; }
+.erreur-page .actions { justify-content: center; }
+.erreur-page__code { margin: 0; font-family: var(--police-titre); font-weight: 800; font-size: 96px; color: var(--accent); line-height: 1; }
+
+/* Profil */
+.profil-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; align-items: start; }
+.zone-danger { border: 1px solid var(--direct-doux); }
+.zone-danger .bloc__titre { color: var(--direct-fonce); }
+
+/* Gestion d'un tournoi (organisateur) */
+.resume-gestion { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.champ-tete { width: 64px; box-sizing: border-box; text-align: center; }
+.score-mini { width: 56px; box-sizing: border-box; text-align: center; }
+.litige { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--direct-doux); }
+.litige--resolu { border-color: var(--trait); }
+.litige p { margin: 0; font-size: 15px; line-height: 1.5; }
+.litige__titre { margin: 0; font-size: 16px; font-weight: 800; }
+.litige__titre a { color: var(--encre); }
+.litige__haut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
+
+/* =========================================================
+   13. Responsive : tablette (≤ 1024 px) et mobile (≤ 860, 720, 560 px)
+   Les règles ci-dessous ne s'appliquent qu'aux petits écrans :
+   le rendu sur ordinateur reste celui des maquettes.
+   ========================================================= */
+@media (max-width: 1024px) {
+  .hero { padding-top: 56px; gap: 40px; }
+  .apercu-direct { flex-basis: 100%; }
+}
+
+@media (max-width: 860px) {
+  /* Menu repliable dans l'en-tête (seulement si JavaScript est actif) */
+  .js .bouton-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--trait-fort);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--encre);
+    cursor: pointer;
+  }
+  .js .entete--menu .nav-principale,
+  .js .entete--menu .entete__actions { display: none; }
+  .js .entete--menu.entete--ouvert .nav-principale,
+  .js .entete--menu.entete--ouvert .entete__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 6px;
+  }
+  .js .entete--menu.entete--ouvert .nav-principale { order: 3; padding-top: 8px; border-top: 1px solid var(--trait); }
+  .js .entete--menu.entete--ouvert .nav-principale a { padding: 12px 4px; font-size: 16px; }
+  .js .entete--menu.entete--ouvert .entete__actions { order: 4; padding-bottom: 8px; }
+  .js .entete--menu.entete--ouvert .entete__actions a { text-align: center; }
+  .js .entete--menu.entete--ouvert .lien-connexion { border: 1px solid var(--trait-fort); border-radius: 999px; }
+}
+
+@media (max-width: 720px) {
+  /* Le rail de gauche devient une barre en haut de l'écran */
+  .espace { flex-direction: column; flex-wrap: nowrap; }
+  .rail {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    flex: none;
+    flex-direction: row;
+    gap: 4px;
+    padding: 10px 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--trait);
+    background: var(--fond);
+    overflow-x: auto;
+  }
+  .rail__logo { margin: 0 8px 0 0; width: 40px; flex: none; }
+  .rail__lien { width: 44px; height: 44px; flex: none; }
+  .rail__bas { margin-top: 0; margin-left: auto; }
+  .espace-contenu { flex: 1 1 auto; padding: 24px 16px 40px; gap: 20px; }
+
+  .choix-format,
+  .grille-2,
+  .choix-role { grid-template-columns: minmax(0, 1fr); }
+  .etapes { flex-wrap: wrap; }
+}
+
+@media (max-width: 560px) {
+  .entete__interieur,
+  .entete--large { padding: 14px 16px; }
+  .page-auth__entete { padding: 18px 16px; }
+  .demo-comptes { top: 18px; right: 16px; }
+  .demo-comptes__contenu { width: min(290px, calc(100vw - 32px)); }
+  .page-auth__contenu { padding: 8px 16px 16px; }
+  .carte-auth { padding: 24px 20px; border-radius: 24px; }
+  .carte-auth h1 { font-size: 26px; }
+
+  .hero { padding: 40px 16px 40px; gap: 32px; }
+  .hero__titre { font-size: 40px; }
+  .hero__accroche { font-size: 17px; }
+  .hero__boutons .btn { flex: 1 1 auto; }
+  .apercu-direct { padding: 18px; gap: 16px; }
+  .apercu-direct__grille { gap: 10px; }
+  .apercu-direct .match { font-size: 14px; }
+  .apercu-direct .match__ligne { padding-left: 10px; padding-right: 10px; }
+
+  /* La barre de recherche passe en bloc empilé */
+  .section-recherche { padding: 0 16px 48px; }
+  .recherche { border-radius: 24px; padding: 8px; gap: 0; }
+  .recherche__groupe {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding-left: 12px;
+    border-bottom: 1px solid var(--trait);
+  }
+  .recherche__groupe:nth-of-type(2) { border-bottom: 0; }
+  .recherche__champ { flex: 1 1 auto; }
+  .recherche .btn { width: 100%; margin-top: 8px; }
+
+  .section-a-venir,
+  .section-etapes { padding-left: 16px; padding-right: 16px; padding-bottom: 48px; }
+  .titre-section h2 { font-size: 24px; }
+  .grille-cartes { grid-template-columns: minmax(0, 1fr); }
+  .pied__interieur { padding: 24px 16px; }
+
+  .contenu-tournoi,
+  .contenu-liste,
+  .contenu-creation { padding: 24px 16px 48px; gap: 22px; }
+  .tete-tournoi h1 { font-size: 30px; }
+  .titre-page { font-size: 30px; }
+  .haut-creation h1 { font-size: 28px; }
+  .panneau { padding: 18px; border-radius: 22px; }
+  .encart { padding: 22px; border-radius: 22px; }
+
+  .espace-haut h1 { font-size: 28px; }
+  .carte-match { padding: 22px; border-radius: 22px; }
+  .carte-match__titre { font-size: 22px; }
+  .carte-match .btn-clair { flex: 1 1 auto; }
+  .chiffres { gap: 10px; }
+  .chiffre { padding: 16px 14px; border-radius: 16px; }
+  .chiffre__valeur { font-size: 28px; }
+  .bandeau { padding: 16px; }
+  .bandeau form,
+  .bandeau .btn-contour-accent { width: 100%; }
+  .bandeau--actions .actions { width: 100%; }
+  .bandeau--actions .actions > * { flex: 1 1 auto; }
+  .bandeau--actions .btn { width: 100%; }
+
+  /* L'écran de score (maquette 6) est déjà dessiné pour un téléphone : rien à changer. */
+}
+
+/* Écrans très étroits (petits téléphones) */
+@media (max-width: 360px) {
+  .compteur { gap: 8px; }
+  .joueur-score__nom { font-size: 17px; }
+}
+
+/* Animations réduites si l'utilisateur le demande */
+@media (prefers-reduced-motion: reduce) {
+  .toast { transition: none; }
+}
