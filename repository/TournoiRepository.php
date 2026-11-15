@@ -54,11 +54,14 @@ class TournoiRepository
      * Recherche publique (EF01) : par jeu ou nom, par ville, par état.
      * Les tournois à venir sont triés du plus proche au plus lointain, puis les tournois terminés.
      */
-    public function rechercher(string $jeu, string $ville, string $etat): array
+    public function rechercher(string $jeu, string $ville, string $etat, string $date = ''): array
     {
         $jeu = normaliser($jeu);
         $ville = normaliser($ville);
-        $resultats = array_filter($this->publics(), function (Tournoi $t) use ($jeu, $ville, $etat): bool {
+        $resultats = array_filter($this->publics(), function (Tournoi $t) use ($jeu, $ville, $etat, $date): bool {
+            if ($date !== '' && substr($t->dateDebut, 0, 10) < $date) {
+                return false; // « à partir du » : on garde ce jour-là et les suivants
+            }
             $texte = normaliser($t->nom . ' ' . $t->libelleJeu());
             if ($jeu !== '' && !str_contains($texte, $jeu)) {
                 return false;

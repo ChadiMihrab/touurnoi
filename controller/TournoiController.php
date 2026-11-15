@@ -20,10 +20,14 @@ class TournoiController extends Controller
         $jeu = trim((string) ($_GET['jeu'] ?? ''));
         $ville = trim((string) ($_GET['ville'] ?? ''));
         $etat = (string) ($_GET['etat'] ?? '');
+        $date = (string) ($_GET['date'] ?? '');
+        if (DateTimeImmutable::createFromFormat('!Y-m-d', $date) === false) {
+            $date = '';
+        }
         if (!in_array($etat, ['', 'ouverts', 'en-cours', 'termines'], true)) {
             $etat = '';
         }
-        $tournois = $this->tournois->rechercher($jeu, $ville, $etat);
+        $tournois = $this->tournois->rechercher($jeu, $ville, $etat, $date);
         $inscrits = [];
         foreach ($tournois as $tournoi) {
             $inscrits[$tournoi->id] = $this->inscriptions->nombreInscrits($tournoi->id);
@@ -32,7 +36,7 @@ class TournoiController extends Controller
             'titre' => 'Tournois',
             'tournois' => $tournois,
             'inscrits' => $inscrits,
-            'recherche' => ['jeu' => $jeu, 'ville' => $ville, 'etat' => $etat],
+            'recherche' => ['jeu' => $jeu, 'ville' => $ville, 'etat' => $etat, 'date' => $date],
         ]);
     }
 

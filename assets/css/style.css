@@ -584,6 +584,7 @@ textarea.champ { min-height: 110px; resize: vertical; line-height: 1.5; }
 }
 .recherche__champ--jeu { flex: 1 1 200px; }
 .recherche__champ--ville { flex: 1 1 140px; }
+.recherche__champ--date { flex: 0 1 150px; }
 .recherche__champ:focus { outline: none; }
 .recherche:focus-within { border-color: var(--accent); }
 
@@ -1646,7 +1647,7 @@ input.compteur__valeur::-webkit-inner-spin-button { -webkit-appearance: none; ma
     padding-left: 12px;
     border-bottom: 1px solid var(--trait);
   }
-  .recherche__groupe:nth-of-type(2) { border-bottom: 0; }
+  .recherche__groupe:last-of-type { border-bottom: 0; }
   .recherche__champ { flex: 1 1 auto; }
   .recherche .btn { width: 100%; margin-top: 8px; }
 
