@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "tournoiId": 11,
+    "auteurId": 2,
+    "date": "2026-10-16T21:10:00",
+    "statut": "EN_ATTENTE",
+    "decision": null,
+    "motif": "Promet 1 000 € de gain contre des frais à payer par virement en dehors du site : ça ressemble à une arnaque."
+  },
+  {
+    "id": 2,
+    "tournoiId": 5,
+    "auteurId": 21,
+    "date": "2026-10-15T09:20:00",
+    "statut": "EN_ATTENTE",
+    "decision": null,
+    "motif": "L’adresse indiquée ne correspond pas à la bonne médiathèque."
+  },
+  {
+    "id": 3,
+    "tournoiId": 1,
+    "auteurId": 9,
+    "date": "2026-10-17T14:05:00",
+    "statut": "TRAITE",
+    "decision": "Aucune action : le tournoi respecte les règles.",
+    "motif": "J’ai été retiré du tableau alors que j’avais 5 minutes de retard au check-in."
+  }
+]

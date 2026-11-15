@@ -1,0 +1,1542 @@
+[
+  {
+    "id": 1,
+    "joueurId": 1,
+    "tournoiId": 1,
+    "dateInscription": "2026-10-02T12:01:00",
+    "teteDeSerie": 1,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 2,
+    "joueurId": 2,
+    "tournoiId": 1,
+    "dateInscription": "2026-10-03T12:02:00",
+    "teteDeSerie": 4,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 3,
+    "joueurId": 3,
+    "tournoiId": 1,
+    "dateInscription": "2026-10-04T12:03:00",
+    "teteDeSerie": 3,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 4,
+    "joueurId": 4,
+    "tournoiId": 1,
+    "dateInscription": "2026-10-05T12:04:00",
+    "teteDeSerie": 2,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 5,
+    "joueurId": 5,
+    "tournoiId": 1,
+    "dateInscription": "2026-10-06T12:05:00",
+    "teteDeSerie": 8,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 6,
+    "joueurId": 6,
+    "tournoiId": 1,
+    "dateInscription": "2026-10-07T12:06:00",
+    "teteDeSerie": 5,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 7,
+    "joueurId": 7,
+    "tournoiId": 1,
+    "dateInscription": "2026-10-08T12:07:00",
+    "teteDeSerie": 6,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 8,
+    "joueurId": 8,
+    "tournoiId": 1,
+    "dateInscription": "2026-10-09T12:08:00",
+    "teteDeSerie": 7,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 9,
+    "joueurId": 9,
+    "tournoiId": 1,
+    "dateInscription": "2026-10-01T12:09:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 10,
+    "joueurId": 10,
+    "tournoiId": 1,
+    "dateInscription": "2026-10-02T12:10:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 11,
+    "joueurId": 11,
+    "tournoiId": 1,
+    "dateInscription": "2026-10-03T12:11:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 12,
+    "joueurId": 12,
+    "tournoiId": 1,
+    "dateInscription": "2026-10-04T12:12:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 13,
+    "joueurId": 1,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-09T18:30:00",
+    "teteDeSerie": 11,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 14,
+    "joueurId": 13,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-01T09:00:00",
+    "teteDeSerie": 1,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 15,
+    "joueurId": 14,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-02T09:01:00",
+    "teteDeSerie": 2,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 16,
+    "joueurId": 15,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-03T09:02:00",
+    "teteDeSerie": 3,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 17,
+    "joueurId": 16,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-04T09:03:00",
+    "teteDeSerie": 4,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 18,
+    "joueurId": 17,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-05T09:04:00",
+    "teteDeSerie": 5,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 19,
+    "joueurId": 18,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-06T09:05:00",
+    "teteDeSerie": 6,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 20,
+    "joueurId": 19,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-07T09:06:00",
+    "teteDeSerie": 7,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 21,
+    "joueurId": 20,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-08T09:07:00",
+    "teteDeSerie": 8,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 22,
+    "joueurId": 21,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-01T09:08:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 23,
+    "joueurId": 22,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-02T09:09:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 24,
+    "joueurId": 23,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-03T09:10:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 25,
+    "joueurId": 24,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-04T09:11:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 26,
+    "joueurId": 25,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-05T09:12:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 27,
+    "joueurId": 26,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-06T09:13:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 28,
+    "joueurId": 27,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-07T09:14:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 29,
+    "joueurId": 28,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-08T09:15:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 30,
+    "joueurId": 29,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-01T09:16:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 31,
+    "joueurId": 30,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-02T09:17:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 32,
+    "joueurId": 31,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-03T09:18:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 33,
+    "joueurId": 32,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-04T09:19:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 34,
+    "joueurId": 33,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-05T09:20:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 35,
+    "joueurId": 34,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-06T09:21:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 36,
+    "joueurId": 35,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-07T09:22:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 37,
+    "joueurId": 36,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-08T09:23:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 38,
+    "joueurId": 37,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-01T09:24:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 39,
+    "joueurId": 38,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-02T09:25:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 40,
+    "joueurId": 39,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-03T09:26:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 41,
+    "joueurId": 40,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-04T09:27:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 42,
+    "joueurId": 41,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-05T09:28:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 43,
+    "joueurId": 42,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-06T09:29:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 44,
+    "joueurId": 43,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-07T09:30:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 45,
+    "joueurId": 44,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-12T08:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "LISTE_ATTENTE",
+    "resultat": null
+  },
+  {
+    "id": 46,
+    "joueurId": 45,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-13T08:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "LISTE_ATTENTE",
+    "resultat": null
+  },
+  {
+    "id": 47,
+    "joueurId": 2,
+    "tournoiId": 2,
+    "dateInscription": "2026-10-14T21:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "LISTE_ATTENTE",
+    "resultat": null
+  },
+  {
+    "id": 48,
+    "joueurId": 2,
+    "tournoiId": 3,
+    "dateInscription": "2026-10-10T19:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 49,
+    "joueurId": 3,
+    "tournoiId": 3,
+    "dateInscription": "2026-10-11T19:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 50,
+    "joueurId": 6,
+    "tournoiId": 3,
+    "dateInscription": "2026-10-12T19:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 51,
+    "joueurId": 5,
+    "tournoiId": 3,
+    "dateInscription": "2026-10-13T19:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 52,
+    "joueurId": 11,
+    "tournoiId": 3,
+    "dateInscription": "2026-10-14T19:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 53,
+    "joueurId": 3,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-01T20:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 54,
+    "joueurId": 4,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-02T20:01:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 55,
+    "joueurId": 5,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-03T20:02:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 56,
+    "joueurId": 6,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-04T20:03:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 57,
+    "joueurId": 7,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-05T20:04:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 58,
+    "joueurId": 8,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-06T20:05:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 59,
+    "joueurId": 9,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-07T20:06:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 60,
+    "joueurId": 10,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-08T20:07:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 61,
+    "joueurId": 11,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-09T20:08:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 62,
+    "joueurId": 12,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-01T20:09:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 63,
+    "joueurId": 13,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-02T20:10:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 64,
+    "joueurId": 14,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-03T20:11:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 65,
+    "joueurId": 15,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-04T20:12:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 66,
+    "joueurId": 16,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-05T20:13:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 67,
+    "joueurId": 17,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-06T20:14:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 68,
+    "joueurId": 18,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-07T20:15:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 69,
+    "joueurId": 19,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-10T09:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "LISTE_ATTENTE",
+    "resultat": null
+  },
+  {
+    "id": 70,
+    "joueurId": 1,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-12T10:04:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "LISTE_ATTENTE",
+    "resultat": null
+  },
+  {
+    "id": 71,
+    "joueurId": 20,
+    "tournoiId": 4,
+    "dateInscription": "2026-10-13T11:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "LISTE_ATTENTE",
+    "resultat": null
+  },
+  {
+    "id": 72,
+    "joueurId": 21,
+    "tournoiId": 5,
+    "dateInscription": "2026-10-10T14:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 73,
+    "joueurId": 22,
+    "tournoiId": 5,
+    "dateInscription": "2026-10-11T14:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 74,
+    "joueurId": 23,
+    "tournoiId": 5,
+    "dateInscription": "2026-10-12T14:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 75,
+    "joueurId": 24,
+    "tournoiId": 5,
+    "dateInscription": "2026-10-13T14:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 76,
+    "joueurId": 25,
+    "tournoiId": 5,
+    "dateInscription": "2026-10-14T14:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 77,
+    "joueurId": 26,
+    "tournoiId": 5,
+    "dateInscription": "2026-10-15T14:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 78,
+    "joueurId": 27,
+    "tournoiId": 5,
+    "dateInscription": "2026-10-10T14:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 79,
+    "joueurId": 28,
+    "tournoiId": 5,
+    "dateInscription": "2026-10-11T14:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 80,
+    "joueurId": 29,
+    "tournoiId": 5,
+    "dateInscription": "2026-10-12T14:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 81,
+    "joueurId": 1,
+    "tournoiId": 6,
+    "dateInscription": "2026-09-20T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Finaliste"
+  },
+  {
+    "id": 82,
+    "joueurId": 2,
+    "tournoiId": 6,
+    "dateInscription": "2026-09-20T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Demi-finale"
+  },
+  {
+    "id": 83,
+    "joueurId": 3,
+    "tournoiId": 6,
+    "dateInscription": "2026-09-20T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Demi-finale"
+  },
+  {
+    "id": 84,
+    "joueurId": 4,
+    "tournoiId": 6,
+    "dateInscription": "2026-09-20T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Vainqueur"
+  },
+  {
+    "id": 85,
+    "joueurId": 5,
+    "tournoiId": 6,
+    "dateInscription": "2026-09-20T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 86,
+    "joueurId": 9,
+    "tournoiId": 6,
+    "dateInscription": "2026-09-20T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 87,
+    "joueurId": 10,
+    "tournoiId": 6,
+    "dateInscription": "2026-09-20T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 88,
+    "joueurId": 12,
+    "tournoiId": 6,
+    "dateInscription": "2026-09-20T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 89,
+    "joueurId": 1,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Vainqueur"
+  },
+  {
+    "id": 90,
+    "joueurId": 2,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Demi-finale"
+  },
+  {
+    "id": 91,
+    "joueurId": 3,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Demi-finale"
+  },
+  {
+    "id": 92,
+    "joueurId": 4,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Finaliste"
+  },
+  {
+    "id": 93,
+    "joueurId": 5,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 94,
+    "joueurId": 6,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 95,
+    "joueurId": 7,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 96,
+    "joueurId": 8,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 97,
+    "joueurId": 9,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 98,
+    "joueurId": 10,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 99,
+    "joueurId": 11,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 100,
+    "joueurId": 12,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 101,
+    "joueurId": 13,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 102,
+    "joueurId": 14,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 103,
+    "joueurId": 15,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 104,
+    "joueurId": 16,
+    "tournoiId": 7,
+    "dateInscription": "2026-04-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 105,
+    "joueurId": 1,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 106,
+    "joueurId": 2,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Vainqueur"
+  },
+  {
+    "id": 107,
+    "joueurId": 3,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Demi-finale"
+  },
+  {
+    "id": 108,
+    "joueurId": 5,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 109,
+    "joueurId": 6,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Finaliste"
+  },
+  {
+    "id": 110,
+    "joueurId": 9,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Demi-finale"
+  },
+  {
+    "id": 111,
+    "joueurId": 10,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 112,
+    "joueurId": 11,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 113,
+    "joueurId": 13,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 114,
+    "joueurId": 14,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 115,
+    "joueurId": 15,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 116,
+    "joueurId": 16,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 117,
+    "joueurId": 17,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 118,
+    "joueurId": 18,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 119,
+    "joueurId": 19,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 120,
+    "joueurId": 20,
+    "tournoiId": 8,
+    "dateInscription": "2026-06-10T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 121,
+    "joueurId": 1,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 122,
+    "joueurId": 13,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Vainqueur"
+  },
+  {
+    "id": 123,
+    "joueurId": 14,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Finaliste"
+  },
+  {
+    "id": 124,
+    "joueurId": 15,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Demi-finale"
+  },
+  {
+    "id": 125,
+    "joueurId": 16,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 126,
+    "joueurId": 17,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Demi-finale"
+  },
+  {
+    "id": 127,
+    "joueurId": 18,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 128,
+    "joueurId": 19,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 129,
+    "joueurId": 20,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Quart de finale"
+  },
+  {
+    "id": 130,
+    "joueurId": 21,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 131,
+    "joueurId": 22,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 132,
+    "joueurId": 23,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 133,
+    "joueurId": 24,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 134,
+    "joueurId": 25,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 135,
+    "joueurId": 26,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 136,
+    "joueurId": 27,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Huitième de finale"
+  },
+  {
+    "id": 137,
+    "joueurId": 28,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 138,
+    "joueurId": 29,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 139,
+    "joueurId": 30,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 140,
+    "joueurId": 31,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 141,
+    "joueurId": 32,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 142,
+    "joueurId": 33,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 143,
+    "joueurId": 34,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 144,
+    "joueurId": 35,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 145,
+    "joueurId": 36,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 146,
+    "joueurId": 37,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 147,
+    "joueurId": 38,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 148,
+    "joueurId": 39,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 149,
+    "joueurId": 40,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 150,
+    "joueurId": 41,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 151,
+    "joueurId": 42,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 152,
+    "joueurId": 43,
+    "tournoiId": 9,
+    "dateInscription": "2026-03-01T12:00:00",
+    "teteDeSerie": null,
+    "checkIn": true,
+    "statut": "INSCRIT",
+    "resultat": "Seizième de finale"
+  },
+  {
+    "id": 153,
+    "joueurId": 30,
+    "tournoiId": 11,
+    "dateInscription": "2026-10-15T22:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  },
+  {
+    "id": 154,
+    "joueurId": 31,
+    "tournoiId": 11,
+    "dateInscription": "2026-10-16T08:00:00",
+    "teteDeSerie": null,
+    "checkIn": false,
+    "statut": "INSCRIT",
+    "resultat": null
+  }
+]

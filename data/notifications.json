@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "utilisateurId": 1,
+    "message": "Demi-finale contre Lina_ : c’est à vous, poste 2.",
+    "dateEnvoi": "2026-10-17T14:41:00",
+    "lue": false,
+    "lien": "/match/5"
+  },
+  {
+    "id": 2,
+    "utilisateurId": 1,
+    "message": "Le check-in de Open d’échecs est ouvert : confirmez votre présence avant 13h45.",
+    "dateEnvoi": "2026-10-17T12:00:00",
+    "lue": false,
+    "lien": "/tableau-de-bord"
+  },
+  {
+    "id": 3,
+    "utilisateurId": 1,
+    "message": "Score validé : Noa_K 2–1 Sami.",
+    "dateEnvoi": "2026-10-17T14:36:00",
+    "lue": true,
+    "lien": "/tournoi/1"
+  },
+  {
+    "id": 4,
+    "utilisateurId": 1,
+    "message": "Coupe du BDE commence : le tableau est en ligne.",
+    "dateEnvoi": "2026-10-17T13:52:00",
+    "lue": true,
+    "lien": "/tournoi/1"
+  },
+  {
+    "id": 5,
+    "utilisateurId": 1,
+    "message": "Vous êtes sur la liste d’attente de Smash du Pixel (n°2).",
+    "dateEnvoi": "2026-10-12T10:04:00",
+    "lue": true,
+    "lien": "/tournoi/4"
+  },
+  {
+    "id": 6,
+    "utilisateurId": 1,
+    "message": "Inscription confirmée : Open d’échecs.",
+    "dateEnvoi": "2026-10-09T18:30:00",
+    "lue": true,
+    "lien": "/tournoi/2"
+  },
+  {
+    "id": 7,
+    "utilisateurId": 1,
+    "message": "Baby-foot de rentrée est terminé. Votre résultat : Finaliste.",
+    "dateEnvoi": "2026-09-25T21:10:00",
+    "lue": true,
+    "lien": "/tournoi/6?onglet=resultats"
+  },
+  {
+    "id": 8,
+    "utilisateurId": 2,
+    "message": "Demi-finale contre Noa_K : c’est à vous, poste 2.",
+    "dateEnvoi": "2026-10-17T14:41:00",
+    "lue": false,
+    "lien": "/match/5"
+  },
+  {
+    "id": 9,
+    "utilisateurId": 2,
+    "message": "Vous êtes sur la liste d’attente de Open d’échecs (n°3).",
+    "dateEnvoi": "2026-10-14T21:00:00",
+    "lue": true,
+    "lien": "/tournoi/2"
+  },
+  {
+    "id": 10,
+    "utilisateurId": 3,
+    "message": "Score validé : Maëlys 1–2 Tom_R.",
+    "dateEnvoi": "2026-10-17T14:38:00",
+    "lue": true,
+    "lien": "/tournoi/1"
+  },
+  {
+    "id": 11,
+    "utilisateurId": 46,
+    "message": "Nouvelle inscription à Jeudi soir : Adam.",
+    "dateEnvoi": "2026-10-16T20:12:00",
+    "lue": false,
+    "lien": "/organiser/tournoi/3"
+  },
+  {
+    "id": 12,
+    "utilisateurId": 46,
+    "message": "Litige ouvert par Maëlys dans Coupe du BDE.",
+    "dateEnvoi": "2026-10-17T14:31:00",
+    "lue": true,
+    "lien": "/organiser/tournoi/1?onglet=litiges"
+  },
+  {
+    "id": 13,
+    "utilisateurId": 50,
+    "message": "Nouveau signalement : GROS CASH PRIZE 1000€ !!!.",
+    "dateEnvoi": "2026-10-16T21:10:00",
+    "lue": false,
+    "lien": "/admin/signalements"
+  },
+  {
+    "id": 14,
+    "utilisateurId": 50,
+    "message": "Nouveau signalement : Mario Kart Cup.",
+    "dateEnvoi": "2026-10-15T09:20:00",
+    "lue": false,
+    "lien": "/admin/signalements"
+  }
+]

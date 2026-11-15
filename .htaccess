@@ -1,0 +1,15 @@
+# Réécriture d'URL : toutes les adresses passent par index.php.
+# (Correction du .htaccess du cours : il faut des accolades %{...}, pas des parenthèses.)
+Options -Indexes
+RewriteEngine On
+
+# Les fichiers internes ne sont jamais accessibles directement depuis le navigateur
+RewriteRule ^(data|controller|model|DTO|repository|service|view|tests|outils)(/|$) - [F,L]
+RewriteRule ^(config|helpers|router)\.php$ - [F,L]
+# Ni les fichiers cachés (.git, .htaccess…)
+RewriteRule (^|/)\. - [F,L]
+
+# Les vrais fichiers (CSS, JS, polices, images) sont envoyés tels quels
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]

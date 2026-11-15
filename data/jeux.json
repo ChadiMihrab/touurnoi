@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "nom": "Street Fighter 6",
+    "plateforme": "PS5 · PC"
+  },
+  {
+    "id": 2,
+    "nom": "Échecs",
+    "plateforme": "Plateau"
+  },
+  {
+    "id": 3,
+    "nom": "Ping-pong",
+    "plateforme": "Table"
+  },
+  {
+    "id": 4,
+    "nom": "Super Smash Bros. Ultimate",
+    "plateforme": "Switch"
+  },
+  {
+    "id": 5,
+    "nom": "Mario Kart 8 Deluxe",
+    "plateforme": "Switch"
+  },
+  {
+    "id": 6,
+    "nom": "Baby-foot",
+    "plateforme": "Table"
+  },
+  {
+    "id": 7,
+    "nom": "EA Sports FC 26",
+    "plateforme": "PS5 · PC"
+  },
+  {
+    "id": 8,
+    "nom": "Rocket League",
+    "plateforme": "PC · consoles"
+  },
+  {
+    "id": 9,
+    "nom": "Tekken 8",
+    "plateforme": "PS5 · PC"
+  }
+]
