@@ -1,11 +1,9 @@
 <?php
 /**
  * Modération des tournois signalés (EF16) : masquer le tournoi ou classer sans suite.
- * Variables : $nbNonLues, $signalements, $tournois (id → Tournoi), $pseudos.
+ * Variables : $nbNonLues, $enAttente, $traites (du plus récent au plus ancien), $tournois (id → Tournoi), $pseudos.
  */
 $titrePage = 'Signalements';
-$enAttente = array_filter($signalements, fn (Signalement $s) => $s->estEnAttente());
-$traites = array_filter($signalements, fn (Signalement $s) => !$s->estEnAttente());
 ?>
 <div class="espace">
 <?php $railActif = '/admin/signalements'; require __DIR__ . '/../partials/rail.php'; ?>
@@ -36,7 +34,7 @@ $traites = array_filter($signalements, fn (Signalement $s) => !$s->estEnAttente(
 <?php if ($traites !== []): ?>
 <section class="liste-section" aria-labelledby="titre-traites">
 <h2 id="titre-traites">Déjà traités</h2>
-<?php foreach (array_reverse($traites) as $signalement): $tournoi = $tournois[$signalement->tournoiId] ?? null; ?>
+<?php foreach ($traites as $signalement): $tournoi = $tournois[$signalement->tournoiId] ?? null; ?>
 <article class="litige litige--resolu">
 <div class="litige__haut">
 <h3 class="litige__titre"><?= e($tournoi?->nom ?? 'Tournoi supprimé') ?></h3>

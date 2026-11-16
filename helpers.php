@@ -226,6 +226,13 @@ function pluriel(int $nombre, string $singulier, ?string $pluriel = null): strin
     return $nombre . ' ' . ($nombre > 1 ? ($pluriel ?? $singulier . 's') : $singulier);
 }
 
+/** Pseudo d'un joueur d'après la table id → pseudo ; $defaut si le joueur n'est pas encore connu. */
+function pseudo(array $pseudos, ?int $id, string $defaut = '?'): string
+{
+    // On ne lit jamais $pseudos[null] : PHP 8.5 le signale comme obsolète.
+    return $id !== null && isset($pseudos[$id]) ? $pseudos[$id] : $defaut;
+}
+
 /* ---------- Formulaires : erreurs par champ ---------- */
 
 /** Attributs à ajouter à un champ en erreur (lus par les lecteurs d'écran). */

@@ -2,22 +2,14 @@
 /**
  * Gestion d'un tournoi par son organisateur : inscrits et têtes de série (EF12), lancement (EF13),
  * correction des scores et litiges (EF14).
- * Variables : $nbNonLues, $tournoi, $onglet, $inscriptions, $positions, $nbInscrits, $matchs,
- *             $contexte, $litiges, $pseudos.
+ * Variables (préparées par OrganisateurController::gerer) : $nbNonLues, $tournoi, $onglet, $aUnTableau,
+ *   $inscrits, $attente, $positions, $nbInscrits, $presents, $matchsJoues, $matchsTotal, $parTour,
+ *   $litiges (litige + match + tour), $litigesOuverts, $editionTetes, $retirable, $pseudos.
  */
 $titrePage = $tournoi->nom;
 $actionsHaut = '<a href="' . e(url('/tournoi/' . $tournoi->id)) . '" class="btn btn-contour btn--s">Page publique</a>';
 $base = '/organiser/tournoi/' . $tournoi->id;
-$aUnTableau = $matchs !== [];
-$inscrits = array_values(array_filter($inscriptions, fn (Inscription $i) => $i->estInscrit()));
-$attente = array_values(array_filter($inscriptions, fn (Inscription $i) => $i->estEnAttente()));
-$presents = count(array_filter($inscrits, fn (Inscription $i) => $i->checkIn));
-$joues = count(array_filter($matchs, fn (Rencontre $m) => $m->estTerminee() && !$m->exempt));
-$aJouer = count(array_filter($matchs, fn (Rencontre $m) => !$m->exempt && !($m->estTerminee() && $m->vainqueurId === null)));
-$litigesOuverts = count(array_filter($litiges, fn (Litige $l) => $l->estOuvert()));
-$editionTetes = $tournoi->placement === 'tetes' && !$aUnTableau;
 $lien = fn (string $nom): string => e(url($base . '?onglet=' . $nom));
-$retirable = $tournoi->estOuvert() || $tournoi->estBrouillon(); // après le lancement, le tableau est figé
 ?>
 <div class="espace">
 <?php $railActif = '/mes-tournois'; require __DIR__ . '/../partials/rail.php'; ?>
@@ -30,7 +22,7 @@ $retirable = $tournoi->estOuvert() || $tournoi->estBrouillon(); // après le lan
 <div class="chiffre"><p class="chiffre__valeur"><?= $nbInscrits ?><span class="chiffre__sur">/<?= $tournoi->nbPlaces ?></span></p><p class="chiffre__libelle">Inscrits</p></div>
 <div class="chiffre"><p class="chiffre__valeur"><?= count($attente) ?></p><p class="chiffre__libelle">En liste d’attente</p></div>
 <div class="chiffre"><p class="chiffre__valeur chiffre__valeur--accent"><?= $presents ?></p><p class="chiffre__libelle">Présents (check-in)</p></div>
-<div class="chiffre"><p class="chiffre__valeur"><?= $aUnTableau ? $joues . '<span class="chiffre__sur">/' . $aJouer . '</span>' : '–' ?></p><p class="chiffre__libelle">Matchs joués</p></div>
+<div class="chiffre"><p class="chiffre__valeur"><?= $aUnTableau ? $matchsJoues . '<span class="chiffre__sur">/' . $matchsTotal . '</span>' : '–' ?></p><p class="chiffre__libelle">Matchs joués</p></div>
 </section>
 
 <?php /* ---------- Actions selon l'état du tournoi ---------- */ ?>
@@ -51,7 +43,7 @@ $retirable = $tournoi->estOuvert() || $tournoi->estBrouillon(); // après le lan
 <form method="post" action="<?= e(url($base . '/lancer')) ?>" data-confirmer="Lancer le tournoi ? Le tableau sera généré avec <?= $presents > 0 ? 'les ' . $presents . ' joueurs présents' : 'tous les inscrits' ?> et ne pourra plus être modifié."><?= csrf_champ() ?><button type="submit" class="btn btn-primaire btn--s">Lancer le tournoi</button></form>
 </div>
 <?php elseif ($tournoi->estEnCours()): ?>
-<p><strong>Tournoi en cours</strong> <span class="bandeau__detail">· <?= pluriel($aJouer - $joues, 'match restant', 'matchs restants') ?><?= $litigesOuverts > 0 ? ' · ' . pluriel($litigesOuverts, 'litige', 'litiges') . ' à trancher' : '' ?></span></p>
+<p><strong>Tournoi en cours</strong> <span class="bandeau__detail">· <?= pluriel($matchsTotal - $matchsJoues, 'match restant', 'matchs restants') ?><?= $litigesOuverts > 0 ? ' · ' . pluriel($litigesOuverts, 'litige', 'litiges') . ' à trancher' : '' ?></span></p>
 <a href="<?= e(url('/tournoi/' . $tournoi->id)) ?>" class="btn btn-contour-accent btn--s">Voir le tableau en direct</a>
 <?php else: ?>
 <p><strong>Tournoi terminé</strong> <span class="bandeau__detail">· <?= e(date_courte($tournoi->dateDebut)) ?></span></p>
@@ -70,7 +62,7 @@ $retirable = $tournoi->estOuvert() || $tournoi->estBrouillon(); // après le lan
 <form method="post" action="<?= e(url($base . '/tetes-de-serie')) ?>" class="formulaire">
 <?= csrf_champ() ?>
 <?php if ($editionTetes): ?><button type="submit" class="visuellement-cache" tabindex="-1" aria-hidden="true">Enregistrer</button><?php endif; ?>
-<?php if ($inscriptions === []): ?>
+<?php if ($inscrits === [] && $attente === []): ?>
 <p class="vide"><strong>Aucun inscrit pour l’instant.</strong>Partagez le lien du tournoi : <?= e(url('/tournoi/' . $tournoi->id)) ?></p>
 <?php else: ?>
 <div class="defilement">
@@ -111,20 +103,11 @@ $retirable = $tournoi->estOuvert() || $tournoi->estBrouillon(); // après le lan
 <?php if (!$aUnTableau): ?>
 <p class="vide"><strong>Le tableau n’est pas encore généré.</strong>Lancez le tournoi le jour J, après le check-in : les matchs apparaîtront ici.</p>
 <?php else: ?>
-<?php
-    $parTour = [];
-    foreach ($matchs as $m) {
-        if ($m->exempt || ($m->estTerminee() && $m->vainqueurId === null)) {
-            continue; // exemptions et matchs vides : rien à gérer
-        }
-        $parTour[TableauService::nomTour($m, $contexte)][] = $m;
-    }
-?>
 <?php foreach ($parTour as $nomDuTour => $matchsDuTour): ?>
 <section class="liste-section" aria-label="<?= e($nomDuTour) ?>">
 <h2><?= e($nomDuTour) ?></h2>
 <ul class="liste-lignes">
-<?php foreach ($matchsDuTour as $m): $j1 = $pseudos[$m->joueur1Id] ?? 'À déterminer'; $j2 = $pseudos[$m->joueur2Id] ?? 'À déterminer'; ?>
+<?php foreach ($matchsDuTour as $m): $j1 = pseudo($pseudos, $m->joueur1Id, 'À déterminer'); $j2 = pseudo($pseudos, $m->joueur2Id, 'À déterminer'); ?>
 <li class="ligne">
 <span><strong><?= e($j1) ?></strong> vs <strong><?= e($j2) ?></strong><?= $m->poste && $m->aDeuxJoueurs() ? ' <span class="ligne__detail">· poste ' . $m->poste . '</span>' : '' ?></span>
 <div class="ligne__droite">
@@ -161,11 +144,10 @@ $retirable = $tournoi->estOuvert() || $tournoi->estBrouillon(); // après le lan
 <?php if ($litiges === []): ?>
 <p class="vide"><strong>Aucun litige.</strong>Quand un joueur conteste un score ou signale un problème, vous le verrez ici.</p>
 <?php else: ?>
-<?php $rencontres = new RencontreRepository(); ?>
-<?php foreach ($litiges as $litige): /* déjà triés : ouverts d’abord, plus récents en tête */ $m = $rencontres->trouver($litige->rencontreId); if ($m === null) continue; $j1 = $pseudos[$m->joueur1Id] ?? '?'; $j2 = $pseudos[$m->joueur2Id] ?? '?'; ?>
+<?php foreach ($litiges as ['litige' => $litige, 'match' => $m, 'tour' => $nomDuTour]): /* ouverts d’abord, plus récents en tête */ $j1 = $pseudos[$m->joueur1Id] ?? '?'; $j2 = $pseudos[$m->joueur2Id] ?? '?'; ?>
 <article class="litige<?= $litige->estOuvert() ? '' : ' litige--resolu' ?>">
 <div class="litige__haut">
-<h2 class="litige__titre"><?= e($j1) ?> vs <?= e($j2) ?> <span class="ligne__detail">· <?= e(TableauService::nomTour($m, $contexte)) ?></span></h2>
+<h2 class="litige__titre"><?= e($j1) ?> vs <?= e($j2) ?> <span class="ligne__detail">· <?= e($nomDuTour) ?></span></h2>
 <span class="pastille pastille--<?= $litige->estOuvert() ? 'direct' : 'gris' ?>"><?= $litige->estOuvert() ? 'À trancher' : 'Résolu' ?></span>
 </div>
 <p>« <?= e($litige->motif) ?> » <span class="ligne__detail">— <?= e($pseudos[$litige->ouvertPar] ?? '?') ?>, <?= e(date_notification($litige->dateOuverture)) ?></span></p>

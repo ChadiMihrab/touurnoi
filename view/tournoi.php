@@ -1,45 +1,21 @@
 <?php
 /**
  * Page publique d'un tournoi (maquette 4) : tableau en direct, joueurs, résultats.
- * Variables : $tournoi, $onglet, $vueListe, $matchs, $inscriptions, $nbInscrits, $nbParticipants,
- *             $pseudos, $monInscription, $positionAttente, $estOrganisateur, $derniereMaj.
+ * Variables (toutes préparées par TournoiController::voir) : $tournoi, $onglet, $vueListe, $aUnTableau,
+ *   $tableau (TableauService::preparerAffichage), $inscrits, $enAttente, $participants, $podium, $monMatch,
+ *   $peutSignaler, $nbInscrits, $nbParticipants, $pseudos, $monInscription, $positionAttente,
+ *   $estOrganisateur, $derniereMaj.
  *
  * Le JavaScript (assets/js/app.js) interroge /api/tournois/{id} toutes les 10 secondes :
  * si un match a changé (« derniereMaj »), le contenu de la page est rechargé sans clignoter.
  */
 $adresse = url('/tournoi/' . $tournoi->id);
-$aUnTableau = $matchs !== [];
-$contexteTour = TableauService::contexte($matchs);
 
 // Ligne d'informations sous le titre : « Sam. 17 oct. · Foyer étudiant · 8 joueurs »
 $infos = date_courte($tournoi->dateDebut) . ' · ' . $tournoi->lieu . ' · '
     . ($aUnTableau ? pluriel($nbParticipants, 'joueur') : $nbInscrits . '/' . $tournoi->nbPlaces . ' inscrits');
 
-// Joueurs présents dans le tableau (pour l'onglet Joueurs)
-$dansLeTableau = [];
-foreach ($matchs as $rencontre) {
-    foreach ([$rencontre->joueur1Id, $rencontre->joueur2Id] as $idJoueur) {
-        if ($idJoueur !== null) {
-            $dansLeTableau[$idJoueur] = true;
-        }
-    }
-}
-$inscrits = array_values(array_filter($inscriptions, fn (Inscription $i) => $i->estInscrit()));
-$enAttente = array_values(array_filter($inscriptions, fn (Inscription $i) => $i->estEnAttente()));
-usort($inscrits, fn ($a, $b) => [$a->teteDeSerie ?? 999, $a->dateInscription] <=> [$b->teteDeSerie ?? 999, $b->dateInscription]);
-
-// Match de l'utilisateur connecté dans ce tournoi (bouton « Saisir mon score »)
-$monMatch = null;
-if ($utilisateur !== null) {
-    foreach ($matchs as $rencontre) {
-        if ($rencontre->concerne($utilisateur->id) && !$rencontre->estTerminee() && $rencontre->aDeuxJoueurs()) {
-            $monMatch = $rencontre;
-            break;
-        }
-    }
-}
 $lienOnglet = fn (string $nomOnglet): string => e($adresse . '?onglet=' . $nomOnglet);
-$peutSignaler = $utilisateur !== null && !$estOrganisateur && !$utilisateur->estAdmin();
 ?>
 <div class="page">
 <?php $variante = 'simple'; require __DIR__ . '/partials/entete.php'; ?>
@@ -110,7 +86,7 @@ $peutSignaler = $utilisateur !== null && !$estOrganisateur && !$utilisateur->est
 <?php foreach ($inscrits as $inscription): ?>
 <?php
     $etatJoueur = match (true) {
-        $aUnTableau && !isset($dansLeTableau[$inscription->joueurId]) => ['Absent', 'gris'],
+        $aUnTableau && !isset($participants[$inscription->joueurId]) => ['Absent', 'gris'],
         $aUnTableau => null,
         $inscription->checkIn => ['Présent', 'accent'],
         default => null,
@@ -137,12 +113,6 @@ $peutSignaler = $utilisateur !== null && !$estOrganisateur && !$utilisateur->est
 <?php endif; ?>
 
 <?php else: /* résultats */ ?>
-<?php
-    $ordre = ['Vainqueur' => 1, 'Finaliste' => 2, '3e' => 3, 'Demi-finale' => 3];
-    $podium = array_filter($inscrits, fn (Inscription $i) => isset($ordre[$i->resultat ?? '']));
-    usort($podium, fn ($a, $b) => $ordre[$a->resultat] <=> $ordre[$b->resultat]);
-    $joues = array_reverse(array_values(array_filter($matchs, fn (Rencontre $r) => $r->estTerminee() && !$r->exempt && $r->vainqueurId !== null)));
-?>
 <?php if ($tournoi->estTermine() && $podium !== []): ?>
 <ol class="podium">
 <?php foreach ($podium as $inscription): ?>
@@ -150,12 +120,12 @@ $peutSignaler = $utilisateur !== null && !$estOrganisateur && !$utilisateur->est
 <?php endforeach; ?>
 </ol>
 <?php endif; ?>
-<?php if ($joues === []): ?>
+<?php if ($tableau['joues'] === []): ?>
 <p class="vide"><strong>Aucun match terminé pour l’instant.</strong>Les scores validés apparaîtront ici.</p>
 <?php else: ?>
 <ol class="resultats">
-<?php foreach ($joues as $rencontre): ?>
-<li><span class="resultats__tour"><?= e(TableauService::nomTour($rencontre, $contexteTour)) ?></span><span><strong><?= e($pseudos[$rencontre->vainqueurId] ?? '?') ?></strong> bat <?= e($pseudos[$rencontre->perdantId()] ?? '?') ?> <?= e(max($rencontre->score1, $rencontre->score2) . '–' . min($rencontre->score1, $rencontre->score2)) ?></span></li>
+<?php foreach ($tableau['joues'] as $rencontre): ?>
+<li><span class="resultats__tour"><?= e($tableau['noms'][$rencontre->id]['long']) ?></span><span><strong><?= e($pseudos[$rencontre->vainqueurId] ?? '?') ?></strong> bat <?= e($pseudos[$rencontre->perdantId()] ?? '?') ?> <?= e(max($rencontre->score1, $rencontre->score2) . '–' . min($rencontre->score1, $rencontre->score2)) ?></span></li>
 <?php endforeach; ?>
 </ol>
 <?php endif; ?>
@@ -165,17 +135,7 @@ $peutSignaler = $utilisateur !== null && !$estOrganisateur && !$utilisateur->est
 <?php /* ---------- Colonne de droite : encart selon l'état du tournoi ---------- */ ?>
 <div class="colonne-tournoi">
 <?php if ($tournoi->estEnCours()): ?>
-<?php
-    $prochain = TableauService::prochainMatch($matchs);
-    $enJeuMaintenant = null;
-    foreach ($matchs as $rencontre) {
-        if ($rencontre->statut === StatutMatch::EN_COURS && $rencontre->aDeuxJoueurs()) {
-            $enJeuMaintenant = $rencontre;
-            break;
-        }
-    }
-    $affiche = $prochain ?? $enJeuMaintenant;
-?>
+<?php ['prochain' => $prochain, 'enJeu' => $enJeuMaintenant] = $tableau; $affiche = $prochain ?? $enJeuMaintenant; ?>
 <aside class="encart" aria-labelledby="titre-encart">
 <h2 id="titre-encart"><?= $prochain !== null ? 'Prochain match' : ($enJeuMaintenant !== null ? 'En ce moment' : 'Tableau') ?></h2>
 <?php if ($affiche !== null): ?>
@@ -183,7 +143,7 @@ $peutSignaler = $utilisateur !== null && !$estOrganisateur && !$utilisateur->est
 <p class="encart__texte"><?= e(implode(' · ', array_filter([
     $affiche->poste ? 'Poste ' . $affiche->poste : null,
     $affiche === $prochain && $affiche->heurePrevue ? 'vers ' . str_replace(':', 'h', $affiche->heurePrevue) : null,
-    $affiche === $prochain ? null : TableauService::nomTour($affiche, $contexteTour),
+    $affiche === $prochain ? null : $tableau['noms'][$affiche->id]['long'],
 ]))) ?></p>
 <?php else: ?>
 <p class="encart__texte">Les derniers scores sont en cours de validation.</p>
@@ -196,12 +156,12 @@ $peutSignaler = $utilisateur !== null && !$estOrganisateur && !$utilisateur->est
 </aside>
 
 <?php elseif ($tournoi->estTermine()): ?>
-<?php $finale = TableauService::matchFinal($matchs); ?>
+<?php $finale = $tableau['finale']; ?>
 <aside class="encart" aria-labelledby="titre-encart">
 <h2 id="titre-encart">Vainqueur</h2>
 <?php if ($finale !== null && $finale->vainqueurId !== null): ?>
 <p class="encart__titre"><?= e($pseudos[$finale->vainqueurId] ?? '?') ?></p>
-<p class="encart__texte">Finale gagnée <?= e(max($finale->score1, $finale->score2) . '–' . min($finale->score1, $finale->score2)) ?> contre <?= e($pseudos[$finale->perdantId()] ?? '?') ?></p>
+<p class="encart__texte">Finale gagnée <?= e(max($finale->score1, $finale->score2) . '–' . min($finale->score1, $finale->score2)) ?> contre <?= e(pseudo($pseudos, $finale->perdantId())) ?></p>
 <?php else: ?>
 <p class="encart__titre">Tournoi terminé</p>
 <p class="encart__texte"><?= e(date_courte($tournoi->dateDebut)) ?> · <?= pluriel(count($inscrits), 'joueur') ?></p>

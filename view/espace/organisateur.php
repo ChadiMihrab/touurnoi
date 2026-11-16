@@ -5,8 +5,6 @@
  */
 $titrePage = 'Salut ' . $utilisateur->prenomOuPseudo();
 $actionsHaut = '<a href="' . e(url('/organiser')) . '" class="btn btn-primaire btn--s">Créer un tournoi</a>';
-$pseudos = (new UtilisateurRepository())->pseudos();
-$rencontres = new RencontreRepository();
 
 /** Pastille d'un tournoi dans la liste : [texte, style]. */
 $pastille = function (Tournoi $tournoi, int $inscrits): array {
@@ -37,10 +35,9 @@ $pastille = function (Tournoi $tournoi, int $inscrits): array {
 </section>
 <?php endif; ?>
 
-<?php foreach ($litigesOuverts as ['litige' => $litige, 'tournoi' => $tournoi]): ?>
-<?php $m = $rencontres->trouver($litige->rencontreId); ?>
+<?php foreach ($litigesOuverts as ['tournoi' => $tournoi, 'joueur1' => $joueur1, 'joueur2' => $joueur2]): ?>
 <section class="bandeau" aria-label="Litige à trancher">
-<p><strong>Litige · <?= e($tournoi->nom) ?></strong> <span class="bandeau__detail">· <?= e($pseudos[$m?->joueur1Id] ?? '?') ?> vs <?= e($pseudos[$m?->joueur2Id] ?? '?') ?></span></p>
+<p><strong>Litige · <?= e($tournoi->nom) ?></strong> <span class="bandeau__detail">· <?= e($joueur1) ?> vs <?= e($joueur2) ?></span></p>
 <a href="<?= e(url('/organiser/tournoi/' . $tournoi->id . '?onglet=litiges')) ?>" class="btn btn-contour-accent">Trancher</a>
 </section>
 <?php endforeach; ?>

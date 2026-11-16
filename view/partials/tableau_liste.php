@@ -1,16 +1,12 @@
 <?php
 /**
- * Version liste du tableau (lecteurs d'écran, petits écrans). Variables : $matchs, $pseudos.
+ * Version liste du tableau (lecteurs d'écran, petits écrans).
+ * Variables : $tableau (matchs déjà rangés par tour), $pseudos.
  */
-$contexte = TableauService::contexte($matchs);
-$parTour = [];
-foreach ($matchs as $m) {
-    $parTour[TableauService::nomTour($m, $contexte)][] = $m;
-}
-$nom = fn (?int $id): string => $id !== null ? ($pseudos[$id] ?? '?') : 'à déterminer';
+$nom = fn (?int $id): string => pseudo($pseudos, $id, 'à déterminer');
 ?>
 <ol class="liste-tours">
-<?php foreach ($parTour as $tour => $matchsDuTour): ?>
+<?php foreach ($tableau['parTour'] as $tour => $matchsDuTour): ?>
 <li>
 <h3><?= e($tour) ?></h3>
 <ol>

@@ -2,7 +2,7 @@
 /**
  * Boîte d'un match dans le tableau. Variables : $m (Rencontre), $pseudos (id → pseudo).
  */
-$nomJoueur = fn (?int $id): string => $id !== null ? ($pseudos[$id] ?? '?') : 'À déterminer';
+$nomJoueur = fn (?int $id): string => pseudo($pseudos, $id, 'À déterminer');
 $enJeu = in_array($m->statut, [StatutMatch::EN_COURS, StatutMatch::SCORE_A_VALIDER, StatutMatch::EN_LITIGE], true);
 ?>
 <?php if ($m->estTerminee() && $m->exempt && $m->vainqueurId !== null): ?>

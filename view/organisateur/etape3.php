@@ -1,11 +1,9 @@
 <?php
 /**
  * Création d'un tournoi, étape 3 : inscriptions et publication.
- * Variables : $dto, $erreurs, $etape, $etapeMax, $modification, $jeux, $jeuChoisi.
+ * Variables : $dto, $erreurs, $etape, $etapeMax, $modification, $jeux, $jeuChoisi, $horairesCheckin.
  */
-$debut = $dto->date . 'T' . $dto->heure;
-$debutCheckin = heure(date_objet($debut)->modify('-60 minutes')->format('Y-m-d\TH:i'));
-$finCheckin = heure(date_objet($debut)->modify('-15 minutes')->format('Y-m-d\TH:i'));
+[$debutCheckin, $finCheckin] = $horairesCheckin ?? ['', ''];
 ?>
 <div class="page">
 <?php require __DIR__ . '/_haut.php'; ?>

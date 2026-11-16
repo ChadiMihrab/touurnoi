@@ -1,7 +1,7 @@
 <?php
 /**
  * « Mes tournois » : participations du joueur et tournois qu'il organise.
- * Variables : $nbNonLues, $participations (Inscription avec ->tournoi), $organises, $nbInscrits.
+ * Variables : $nbNonLues, $aVenir et $passes (Inscription avec ->tournoi, déjà triées), $organises, $nbInscrits.
  */
 $titrePage = 'Mes tournois';
 $actionsHaut = '<a href="' . e(url('/organiser')) . '" class="btn btn-primaire btn--s">Créer un tournoi</a>';
@@ -25,10 +25,6 @@ $etatOrganise = fn (Tournoi $t, int $n): array => match (true) {
     $t->estTermine() => ['Terminé', 'gris'],
     default => [$n . '/' . $t->nbPlaces . ' inscrits', 'accent'],
 };
-$aVenir = array_filter($participations, fn (Inscription $i) => !$i->tournoi->estTermine());
-$passes = array_filter($participations, fn (Inscription $i) => $i->tournoi->estTermine());
-usort($aVenir, fn ($a, $b) => strcmp($a->tournoi->dateDebut, $b->tournoi->dateDebut)); // le plus proche d'abord
-usort($passes, fn ($a, $b) => strcmp($b->tournoi->dateDebut, $a->tournoi->dateDebut)); // le plus récent d'abord
 ?>
 <div class="espace">
 <?php $railActif = '/mes-tournois'; require __DIR__ . '/../partials/rail.php'; ?>

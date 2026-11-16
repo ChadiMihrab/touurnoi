@@ -71,19 +71,45 @@ class TournoiController extends Controller
             }
         }
 
+        // Inscrits (têtes de série d'abord, puis par date d'inscription) et liste d'attente
+        $inscrits = array_values(array_filter($inscriptions, fn (Inscription $i) => $i->estInscrit()));
+        usort($inscrits, fn ($a, $b) => [$a->teteDeSerie ?? 999, $a->dateInscription] <=> [$b->teteDeSerie ?? 999, $b->dateInscription]);
+        $enAttente = array_values(array_filter($inscriptions, fn (Inscription $i) => $i->estEnAttente()));
+
+        // Podium d'un tournoi terminé, dans l'ordre 1er, 2e, 3e
+        $ordre = ['Vainqueur' => 1, 'Finaliste' => 2, '3e' => 3, 'Demi-finale' => 3];
+        $podium = array_values(array_filter($inscrits, fn (Inscription $i) => isset($ordre[$i->resultat ?? ''])));
+        usort($podium, fn ($a, $b) => $ordre[$a->resultat] <=> $ordre[$b->resultat]);
+
+        // Match en cours de l'utilisateur connecté (bouton « Mon match : saisir le score »)
+        $monMatch = null;
+        foreach ($utilisateur ? $matchs : [] as $match) {
+            if ($match->concerne($utilisateur->id) && !$match->estTerminee() && $match->aDeuxJoueurs()) {
+                $monMatch = $match;
+                break;
+            }
+        }
+        $estOrganisateur = $utilisateur !== null && $utilisateur->id === $tournoi->organisateurId;
+
         $this->afficher('tournoi', [
             'titre' => $tournoi->nom,
             'tournoi' => $tournoi,
             'onglet' => $onglet,
             'vueListe' => ($_GET['vue'] ?? '') === 'liste',
-            'matchs' => $matchs,
-            'inscriptions' => $inscriptions,
+            'aUnTableau' => $matchs !== [],
+            'tableau' => TableauService::preparerAffichage($matchs),
+            'inscrits' => $inscrits,
+            'enAttente' => $enAttente,
+            'participants' => $participants,
+            'podium' => $podium,
+            'monMatch' => $monMatch,
+            'peutSignaler' => $utilisateur !== null && !$estOrganisateur && !$utilisateur->estAdmin(),
             'nbInscrits' => $this->inscriptions->nombreInscrits($tournoi->id),
             'nbParticipants' => count($participants),
             'pseudos' => (new UtilisateurRepository())->pseudos(),
             'monInscription' => $monInscription,
             'positionAttente' => $positionAttente,
-            'estOrganisateur' => $utilisateur !== null && $utilisateur->id === $tournoi->organisateurId,
+            'estOrganisateur' => $estOrganisateur,
             'derniereMaj' => $rencontres->derniereMaj($tournoi->id),
         ]);
     }

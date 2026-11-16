@@ -1,7 +1,7 @@
 <?php
 /**
  * Tableau à élimination avec ses traits de liaison (maquette 4).
- * Variables : $tours (numéro de tour → liste de Rencontre), $contexte, $pseudos.
+ * Variables : $tours (numéro de tour → liste de Rencontre), $tableau (noms des tours), $pseudos.
  *
  * Une colonne de 220 px par tour et une colonne de liaison de 48 px.
  * La hauteur réservée à un match double à chaque tour : 116 px, 232 px, 464 px…
@@ -16,7 +16,7 @@ $largeur = 220 * $nbTours + 48 * ($nbTours - 1);
 <?php foreach ($numeros as $index => $numero): ?>
 <?php $matchsDuTour = $tours[$numero]; $hauteur = 116 * 2 ** $index; ?>
 <div class="tableau__tour">
-<p class="tableau__titre"><?= e(TableauService::nomTour($matchsDuTour[0], $contexte, true)) ?></p>
+<p class="tableau__titre"><?= e($tableau['noms'][$matchsDuTour[0]->id]['court']) ?></p>
 <div class="tableau__cases">
 <?php foreach ($matchsDuTour as $m): ?>
 <div class="tableau__case" style="height: <?= $hauteur ?>px"><?php require __DIR__ . '/match.php'; ?></div>

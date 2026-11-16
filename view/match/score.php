@@ -2,13 +2,12 @@
 /**
  * Saisie du score sur téléphone (maquette 6) et ses écrans d'état.
  * Variables : $match, $tournoi, $etat, $erreur, $nomTour, $moi, $adversaire,
- *             $scoreMoi, $scoreAdversaire, $litige.
+ *             $scoreMoi, $scoreAdversaire, $litige, $joueur1, $joueur2 (pseudos), $expiration.
  * $etat : saisie | envoye | a_confirmer | litige | termine | attente
  */
 $nomAdversaire = $adversaire?->pseudo ?? 'votre adversaire';
 $max = $tournoi->manchesGagnantes;
 $lienTableau = url('/tournoi/' . $tournoi->id);
-$pseudos = (new UtilisateurRepository())->pseudos();
 ?>
 <div class="ecran-mobile">
 <header class="ecran-mobile__entete">
@@ -68,11 +67,10 @@ $pseudos = (new UtilisateurRepository())->pseudos();
 </main>
 
 <?php elseif ($etat === 'a_confirmer'): ?>
-<?php $expiration = date('G\hi', (int) $match->saisiLe + DELAI_VALIDATION_SCORE); ?>
 <main id="contenu" class="etat-score">
 <span class="etat-score__icone etat-score__icone--attente" aria-hidden="true"><?= icone('horloge') ?></span>
 <h2>À confirmer</h2>
-<p class="etat-score__score"><?= e($pseudos[$match->joueur1Id] ?? '?') ?> <?= (int) $match->score1 ?> – <?= (int) $match->score2 ?> <?= e($pseudos[$match->joueur2Id] ?? '?') ?></p>
+<p class="etat-score__score"><?= e($joueur1) ?> <?= (int) $match->score1 ?> – <?= (int) $match->score2 ?> <?= e($joueur2) ?></p>
 <p class="etat-score__texte"><?= e($nomAdversaire) ?> a saisi ce score. Sans réponse de votre part, il sera validé automatiquement à <?= e($expiration) ?>.</p>
 <div class="etat-score__boutons">
 <form method="post" action="<?= e(url('/match/' . $match->id . '/confirmer')) ?>">

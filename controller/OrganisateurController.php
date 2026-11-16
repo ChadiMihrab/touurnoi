@@ -147,6 +147,9 @@ class OrganisateurController extends Controller
             'modification' => $assistant['tournoiId'] !== null,
             'jeux' => (new JeuRepository())->tous(),
             'jeuChoisi' => $jeu,
+            // Étape 3 : horaires du check-in, d'après la date saisie à l'étape 1
+            'horairesCheckin' => $numero === 3 && $dto->erreurs(1) === []
+                ? Tournoi::horairesCheckin($dto->date . 'T' . $dto->heure) : null,
         ], $code);
     }
 
@@ -162,24 +165,54 @@ class OrganisateurController extends Controller
             $onglet = $tournoi->aUnTableau() ? 'matchs' : 'inscrits';
         }
         $inscriptions = new InscriptionRepository();
-        $rencontres = (new RencontreRepository())->parTournoi($id);
-        $litiges = (new LitigeRepository())->parTournoi($id);
-        $attente = $inscriptions->enAttente($id);
+        $rencontreRepo = new RencontreRepository();
+        $rencontres = $rencontreRepo->parTournoi($id);
+        $tableau = TableauService::preparerAffichage($rencontres);
+
+        // Inscrits, puis liste d'attente avec la position de chacun
+        $tous = $inscriptions->parTournoi($id);
+        $inscrits = array_values(array_filter($tous, fn (Inscription $i) => $i->estInscrit()));
+        $attente = array_values(array_filter($tous, fn (Inscription $i) => $i->estEnAttente()));
         $positions = [];
         foreach ($attente as $index => $inscription) {
             $positions[$inscription->id] = $index + 1;
         }
+
+        // Matchs à gérer, rangés par tour : sans les exemptions ni les matchs restés vides
+        $aGerer = array_filter($rencontres, fn (Rencontre $m) => !$m->exempt && !($m->estTerminee() && $m->vainqueurId === null));
+        $parTour = [];
+        foreach ($aGerer as $match) {
+            $parTour[$tableau['noms'][$match->id]['long']][] = $match;
+        }
+
+        // Litiges (ouverts d'abord) avec leur match
+        $litiges = [];
+        foreach ((new LitigeRepository())->parTournoi($id) as $litige) {
+            $match = $rencontreRepo->trouver($litige->rencontreId);
+            if ($match !== null) {
+                $litiges[] = ['litige' => $litige, 'match' => $match, 'tour' => $tableau['noms'][$match->id]['long']];
+            }
+        }
+
         $this->afficher('organisateur/gestion', [
             'titre' => 'Gérer · ' . $tournoi->nom,
             'nbNonLues' => (new NotificationRepository())->nombreNonLues($utilisateur->id),
             'tournoi' => $tournoi,
             'onglet' => $onglet,
-            'inscriptions' => $inscriptions->parTournoi($id),
+            'aUnTableau' => $rencontres !== [],
+            'inscrits' => $inscrits,
+            'attente' => $attente,
             'positions' => $positions,
             'nbInscrits' => $inscriptions->nombreInscrits($id),
-            'matchs' => $rencontres,
-            'contexte' => TableauService::contexte($rencontres),
+            'presents' => count(array_filter($inscrits, fn (Inscription $i) => $i->checkIn)),
+            'matchsJoues' => count(array_filter($aGerer, fn (Rencontre $m) => $m->estTerminee())),
+            'matchsTotal' => count($aGerer),
+            'parTour' => $parTour,
             'litiges' => $litiges,
+            'litigesOuverts' => count(array_filter($litiges, fn (array $l) => $l['litige']->estOuvert())),
+            // Règles d'affichage des actions
+            'editionTetes' => $tournoi->placement === 'tetes' && $rencontres === [],
+            'retirable' => $tournoi->estOuvert() || $tournoi->estBrouillon(), // après le lancement, le tableau est figé
             'pseudos' => (new UtilisateurRepository())->pseudos(),
         ]);
     }

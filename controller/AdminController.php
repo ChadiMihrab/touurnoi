@@ -15,12 +15,25 @@ class AdminController extends Controller
     {
         $admin = $this->exigerRole('admin');
         $tournois = (new TournoiRepository())->tous();
+        $signalements = (new SignalementRepository())->enAttente();
+        // Six derniers tournois publiés, du plus récent au plus ancien
+        $recents = array_values(array_filter($tournois, fn (Tournoi $t) => !$t->estBrouillon()));
+        usort($recents, fn ($a, $b) => strcmp($b->dateDebut, $a->dateDebut));
+        // Signalement le plus récent (carte « À traiter »)
+        $dernier = null;
+        foreach ($signalements as $signalement) {
+            if ($dernier === null || $signalement->date > $dernier->date) {
+                $dernier = $signalement;
+            }
+        }
         $this->afficher('admin/index', [
             'titre' => 'Administration',
             'nbNonLues' => (new NotificationRepository())->nombreNonLues($admin->id),
             'nbUtilisateurs' => $this->utilisateurs->nombre(),
             'nbTournois' => count(array_filter($tournois, fn (Tournoi $t) => !$t->estBrouillon())),
-            'signalements' => (new SignalementRepository())->enAttente(),
+            'signalements' => $signalements,
+            'dernier' => $dernier,
+            'recents' => array_slice($recents, 0, 6),
             'tournois' => $this->indexTournois($tournois),
             'pseudos' => $this->utilisateurs->pseudos(),
         ]);
@@ -140,10 +153,13 @@ class AdminController extends Controller
     public function signalements(): void
     {
         $admin = $this->exigerRole('admin');
+        $tous = (new SignalementRepository())->tous();
         $this->afficher('admin/signalements', [
             'titre' => 'Signalements',
             'nbNonLues' => (new NotificationRepository())->nombreNonLues($admin->id),
-            'signalements' => (new SignalementRepository())->tous(),
+            // À traiter d'abord ; les signalements déjà traités, du plus récent au plus ancien
+            'enAttente' => array_values(array_filter($tous, fn (Signalement $s) => $s->estEnAttente())),
+            'traites' => array_reverse(array_values(array_filter($tous, fn (Signalement $s) => !$s->estEnAttente()))),
             'tournois' => $this->indexTournois((new TournoiRepository())->tous()),
             'pseudos' => $this->utilisateurs->pseudos(),
         ]);

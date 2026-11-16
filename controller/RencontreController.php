@@ -167,6 +167,7 @@ class RencontreController extends Controller
             $match->statut === StatutMatch::SCORE_A_VALIDER => 'a_confirmer',
             default => 'saisie',
         };
+        $pseudos = (new UtilisateurRepository())->pseudos();
         // Scores vus « de mon côté » : d'abord moi, ensuite l'adversaire.
         [$score1, $score2] = $saisie ?? [$match->score1, $match->score2];
         $this->afficher('match/score', [
@@ -181,6 +182,19 @@ class RencontreController extends Controller
             'scoreMoi' => (int) ($estJoueur1 ? $score1 : $score2),
             'scoreAdversaire' => (int) ($estJoueur1 ? $score2 : $score1),
             'litige' => (new LitigeRepository())->ouvertPour($match->id),
+            'joueur1' => pseudo($pseudos, $match->joueur1Id),
+            'joueur2' => pseudo($pseudos, $match->joueur2Id),
+            'expiration' => $this->heureValidationAuto($match),
         ], $erreur ? 422 : 200);
+    }
+
+    /** Heure (sur l'horloge de la démo) à laquelle un score non confirmé sera validé tout seul. */
+    private function heureValidationAuto(Rencontre $match): ?string
+    {
+        if ($match->saisiLe === null) {
+            return null;
+        }
+        $restant = max(0, (int) $match->saisiLe + DELAI_VALIDATION_SCORE - time());
+        return heure(maintenant()->modify('+' . $restant . ' seconds')->format('Y-m-d\TH:i'));
     }
 }

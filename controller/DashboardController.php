@@ -39,10 +39,15 @@ class DashboardController extends Controller
         foreach ($participations as $inscription) {
             $inscription->positionAttente = $inscription->estEnAttente() ? $inscriptions->positionAttente($inscription) : 0;
         }
+        $aVenir = array_values(array_filter($participations, fn (Inscription $i) => !$i->tournoi->estTermine()));
+        $passes = array_values(array_filter($participations, fn (Inscription $i) => $i->tournoi->estTermine()));
+        usort($aVenir, fn ($a, $b) => strcmp($a->tournoi->dateDebut, $b->tournoi->dateDebut)); // le plus proche d'abord
+        usort($passes, fn ($a, $b) => strcmp($b->tournoi->dateDebut, $a->tournoi->dateDebut)); // le plus récent d'abord
         $this->afficher('espace/mes_tournois', [
             'titre' => 'Mes tournois',
             'nbNonLues' => (new NotificationRepository())->nombreNonLues($utilisateur->id),
-            'participations' => $participations,
+            'aVenir' => $aVenir,
+            'passes' => $passes,
             'organises' => $organises,
             'nbInscrits' => $nbInscrits,
         ]);
@@ -119,10 +124,13 @@ class DashboardController extends Controller
                 continue;
             }
             $tousLesMatchs = (new RencontreRepository())->parTournoi($tournoi->id);
+            $pseudos = (new UtilisateurRepository())->pseudos();
             return [
                 'rencontre' => $match,
                 'tournoi' => $tournoi,
                 'tour' => TableauService::nomTour($match, TableauService::contexte($tousLesMatchs)),
+                'joueur1' => pseudo($pseudos, $match->joueur1Id),
+                'joueur2' => pseudo($pseudos, $match->joueur2Id),
             ];
         }
         return null;
@@ -133,6 +141,7 @@ class DashboardController extends Controller
         $inscriptions = new InscriptionRepository();
         $litiges = new LitigeRepository();
         $tournois = (new TournoiRepository())->parOrganisateur($organisateur->id);
+        $pseudos = (new UtilisateurRepository())->pseudos();
 
         $enCours = null;
         $aJouer = 0;
@@ -154,7 +163,13 @@ class DashboardController extends Controller
             }
             foreach ($litiges->parTournoi($tournoi->id) as $litige) {
                 if ($litige->estOuvert()) {
-                    $litigesOuverts[] = ['litige' => $litige, 'tournoi' => $tournoi];
+                    $match = (new RencontreRepository())->trouver($litige->rencontreId);
+                    $litigesOuverts[] = [
+                        'litige' => $litige,
+                        'tournoi' => $tournoi,
+                        'joueur1' => pseudo($pseudos, $match?->joueur1Id),
+                        'joueur2' => pseudo($pseudos, $match?->joueur2Id),
+                    ];
                 }
             }
             $lignes[] = ['tournoi' => $tournoi, 'inscrits' => $inscrits];

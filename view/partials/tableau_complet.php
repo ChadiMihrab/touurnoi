@@ -1,10 +1,9 @@
 <?php
 /**
  * Tableau d'un tournoi selon son format : élimination simple, double élimination ou poules.
- * Variables : $tournoi, $matchs, $pseudos.
+ * Variables : $tournoi, $tableau (préparé par TableauService::preparerAffichage), $pseudos.
  */
-$structure = TableauService::organiser($matchs);
-$contexte = TableauService::contexte($matchs);
+$structure = $tableau['structure'];
 ?>
 <?php if ($tournoi->format === FormatTournoi::POULES): ?>
 <div class="poules">
@@ -15,7 +14,7 @@ $contexte = TableauService::contexte($matchs);
 <table class="tableau-donnees">
 <thead><tr><th scope="col">Joueur</th><th scope="col" class="num">J</th><th scope="col" class="num">V</th><th scope="col" class="num">D</th><th scope="col" class="num">Manches</th></tr></thead>
 <tbody>
-<?php foreach (TableauService::classementPoule($matchsPoule) as $rang => $ligne): ?>
+<?php foreach ($tableau['classements'][$groupe] as $rang => $ligne): ?>
 <tr><td><strong><?= $rang + 1 ?>.</strong> <?= e($pseudos[$ligne['joueurId']] ?? '?') ?></td><td class="num"><?= $ligne['joues'] ?></td><td class="num"><?= $ligne['victoires'] ?></td><td class="num"><?= $ligne['defaites'] ?></td><td class="num"><?= $ligne['pour'] ?>–<?= $ligne['contre'] ?></td></tr>
 <?php endforeach; ?>
 </tbody>
@@ -30,16 +29,16 @@ $contexte = TableauService::contexte($matchs);
 <?php endforeach; ?>
 </div>
 <?php else: ?>
-<?php if ($contexte['double']): ?><h3 class="sous-titre-tableau">Tableau principal</h3><?php endif; ?>
+<?php if ($tableau['double']): ?><h3 class="sous-titre-tableau">Tableau principal</h3><?php endif; ?>
 <?php $tours = $structure['principal']; require __DIR__ . '/tableau_elimination.php'; ?>
-<?php if ($contexte['double']): ?>
+<?php if ($tableau['double']): ?>
 <?php if ($structure['perdants'] !== []): ?>
 <h3 class="sous-titre-tableau">Tableau des perdants</h3>
 <div class="tableau-defile">
 <div class="tableau tableau--simple">
 <?php foreach ($structure['perdants'] as $matchsDuTour): ?>
 <div class="tableau__tour">
-<p class="tableau__titre"><?= e(TableauService::nomTour($matchsDuTour[0], $contexte, true)) ?></p>
+<p class="tableau__titre"><?= e($tableau['noms'][$matchsDuTour[0]->id]['court']) ?></p>
 <div class="tableau__cases">
 <?php foreach ($matchsDuTour as $m): ?><?php require __DIR__ . '/match.php'; ?><?php endforeach; ?>
 </div>

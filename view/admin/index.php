@@ -1,19 +1,10 @@
 <?php
 /**
  * Tableau de bord de l'administration (EF15, EF16).
- * Variables : $nbNonLues, $nbUtilisateurs, $nbTournois, $signalements (en attente), $tournois (id → Tournoi), $pseudos.
+ * Variables : $nbNonLues, $nbUtilisateurs, $nbTournois, $signalements (en attente), $dernier (le plus récent),
+ *             $recents (6 derniers tournois publiés), $tournois (id → Tournoi), $pseudos.
  */
 $titrePage = 'Salut ' . $utilisateur->prenomOuPseudo();
-$recents = array_filter($tournois, fn (Tournoi $t) => !$t->estBrouillon());
-usort($recents, fn ($a, $b) => strcmp($b->dateDebut, $a->dateDebut));
-$recents = array_slice($recents, 0, 6);
-// Signalement le plus récent (pour la carte « À traiter »)
-$dernier = null;
-foreach ($signalements as $signalement) {
-    if ($dernier === null || $signalement->date > $dernier->date) {
-        $dernier = $signalement;
-    }
-}
 ?>
 <div class="espace">
 <?php $railActif = '/admin'; require __DIR__ . '/../partials/rail.php'; ?>

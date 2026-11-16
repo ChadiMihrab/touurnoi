@@ -7,7 +7,7 @@
 <div class="ecran-mobile">
 <header class="ecran-mobile__entete">
 <a href="<?= e(url('/match/' . $match->id)) ?>" class="bouton-retour" aria-label="Retour au match"><?= icone('retour') ?></a>
-<p class="ecran-mobile__titre"><?= e($pseudos[$match->joueur1Id] ?? '?') ?> vs <?= e($pseudos[$match->joueur2Id] ?? '?') ?></p>
+<p class="ecran-mobile__titre"><?= e(pseudo($pseudos, $match->joueur1Id)) ?> vs <?= e(pseudo($pseudos, $match->joueur2Id, 'à déterminer')) ?></p>
 </header>
 
 <main id="contenu" class="ecran-mobile__principal">

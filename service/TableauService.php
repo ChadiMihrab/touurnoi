@@ -506,6 +506,43 @@ class TableauService
     }
 
     /** Le match qui désigne le vainqueur du tournoi. */
+    /**
+     * Prépare tout ce qu'il faut pour AFFICHER un tableau (page publique, gestion) :
+     * les contrôleurs l'appellent et les vues n'ont plus qu'à parcourir ces listes, sans rien calculer.
+     * @param Rencontre[] $matchs
+     */
+    public static function preparerAffichage(array $matchs): array
+    {
+        $contexte = self::contexte($matchs);
+        $noms = [];     // id du match → nom du tour, court (« Demies ») et long (« Demi-finale »)
+        $parTour = [];  // nom long du tour → matchs (version liste du tableau)
+        $enJeu = null;  // un match en train de se jouer (encart « En ce moment »)
+        foreach ($matchs as $match) {
+            $noms[$match->id] = ['court' => self::nomTour($match, $contexte, true), 'long' => self::nomTour($match, $contexte)];
+            $parTour[$noms[$match->id]['long']][] = $match;
+            if ($enJeu === null && $match->statut === StatutMatch::EN_COURS && $match->aDeuxJoueurs()) {
+                $enJeu = $match;
+            }
+        }
+        $structure = self::organiser($matchs);
+        $classements = [];
+        foreach ($structure['poule'] as $groupe => $matchsPoule) {
+            $classements[$groupe] = self::classementPoule($matchsPoule);
+        }
+        $joues = array_filter($matchs, fn (Rencontre $m) => $m->estTerminee() && !$m->exempt && $m->vainqueurId !== null);
+        return [
+            'structure' => $structure,
+            'double' => $contexte['double'],
+            'noms' => $noms,
+            'parTour' => $parTour,
+            'classements' => $classements,
+            'joues' => array_reverse(array_values($joues)), // le plus récent d'abord
+            'prochain' => self::prochainMatch($matchs),
+            'enJeu' => $enJeu,
+            'finale' => self::matchFinal($matchs),
+        ];
+    }
+
     /** Prochain match à lancer (encart « Prochain match ») : à venir, deux joueurs connus, le plus tôt prévu. */
     public static function prochainMatch(array $matchs): ?Rencontre
     {

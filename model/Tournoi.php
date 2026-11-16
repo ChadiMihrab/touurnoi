@@ -82,15 +82,28 @@ class Tournoi
     }
 
     /** Règle de gestion : le check-in ouvre 1 h avant le début… */
+    /**
+     * Règle du check-in, à un seul endroit : il ouvre 1 h avant le début et ferme 15 min avant.
+     * @return array{0: string, 1: string} heures d'ouverture et de fermeture, ex. ['13h00', '13h45']
+     */
+    public static function horairesCheckin(string $dateDebut): array
+    {
+        $debut = date_objet($dateDebut);
+        return [
+            heure($debut->modify('-60 minutes')->format('Y-m-d H:i')),
+            heure($debut->modify('-15 minutes')->format('Y-m-d H:i')),
+        ];
+    }
+
     public function debutCheckin(): string
     {
-        return heure(date_objet($this->dateDebut)->modify('-60 minutes')->format('Y-m-d H:i'));
+        return self::horairesCheckin($this->dateDebut)[0];
     }
 
     /** … et ferme 15 min avant. */
     public function finCheckin(): string
     {
-        return heure(date_objet($this->dateDebut)->modify('-15 minutes')->format('Y-m-d H:i'));
+        return self::horairesCheckin($this->dateDebut)[1];
     }
 
     /** « 2 manches » ou « 1 manche ». */

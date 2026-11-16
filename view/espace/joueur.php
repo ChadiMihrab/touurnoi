@@ -1,7 +1,7 @@
 <?php
 /**
  * Tableau de bord d'un joueur (maquette 3).
- * Variables : $nbNonLues, $match (null ou [rencontre, tournoi, tour]), $checkins, $prochains, $nbTournois.
+ * Variables : $nbNonLues, $match (null ou [rencontre, tournoi, tour, joueur1, joueur2]), $checkins, $prochains, $nbTournois.
  */
 $titrePage = 'Salut ' . $utilisateur->prenomOuPseudo();
 ?>
@@ -14,7 +14,6 @@ $titrePage = 'Salut ' . $utilisateur->prenomOuPseudo();
 <?php if ($match !== null): ?>
 <?php
     $m = $match['rencontre'];
-    $pseudos = (new UtilisateurRepository())->pseudos();
     // Texte et bouton de la carte verte selon l'état du match
     [$surtitre, $bouton] = match (true) {
         $m->statut === StatutMatch::SCORE_A_VALIDER && $m->saisiPar === $utilisateur->id => ['Score envoyé · en attente', 'Voir le match'],
@@ -27,7 +26,7 @@ $titrePage = 'Salut ' . $utilisateur->prenomOuPseudo();
 <section class="carte-match" aria-label="Match en cours">
 <div class="carte-match__texte">
 <span class="carte-match__surtitre"><?= e($surtitre) ?></span>
-<p class="carte-match__titre"><?= e($pseudos[$m->joueur1Id] ?? '?') ?> vs <?= e($pseudos[$m->joueur2Id] ?? '?') ?></p>
+<p class="carte-match__titre"><?= e($match['joueur1']) ?> vs <?= e($match['joueur2']) ?></p>
 <p class="carte-match__sous-titre"><?= e($match['tour']) ?> · <?= e($match['tournoi']->nom) ?></p>
 </div>
 <a href="<?= e(url('/match/' . $m->id)) ?>" class="btn btn-clair"><?= e($bouton) ?></a>
