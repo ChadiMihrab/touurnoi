@@ -92,7 +92,8 @@ $chemin = chemin_demande();
 
 // Protection CSRF : tout formulaire envoyé doit contenir le jeton de la session.
 if ($methode === 'POST' && !csrf_valide($_POST['_csrf'] ?? null)) {
-    (new PageController())->erreur(419, 'Page expirée', 'Le formulaire a expiré. Rechargez la page et recommencez.');
+    // 403 et non 419 : Apache (XAMPP, MAMP) ne connaît pas le code 419 et le transformerait en erreur 500.
+    (new PageController())->erreur(403, 'Page expirée', 'Le formulaire a expiré. Rechargez la page et recommencez.');
     return;
 }
 

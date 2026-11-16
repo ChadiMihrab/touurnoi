@@ -1,6 +1,6 @@
 <?php
 /**
- * Page d'erreur (403, 404, 405, 419). Variables : $code, $titre, $message.
+ * Page d'erreur (403, 404, 405). Variables : $code, $titre, $message.
  */
 ?>
 <div class="page">

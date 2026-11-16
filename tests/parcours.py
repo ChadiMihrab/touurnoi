@@ -334,10 +334,10 @@ with sync_playwright() as p:
     r = page.goto(BASE + '/organiser/tournoi/1')
     assert r.status == 403, r.status
     r = page.request.post(BASE + '/tournoi/3/inscription', form={'_csrf': 'faux'})
-    assert r.status == 419, r.status
+    assert r.status == 403 and 'Page expirée' in r.text(), r.status
     page.goto(BASE + '/tournois?jeu=<script>alert(1)</script>')
     expect(page.locator('.compteur-resultats')).to_contain_text('<script>')
-    ok('Droits (403), jeton CSRF (419) et échappement HTML vérifiés')
+    ok('Droits (403), jeton CSRF refusé et échappement HTML vérifiés')
     page.context.close()
 
     nav.close()

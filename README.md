@@ -16,7 +16,15 @@ php -S localhost:8000 index.php
 
 puis ouvrir <http://localhost:8000>.
 
-**Avec XAMPP, WAMP ou MAMP** : copier le dossier dans `htdocs` (ou `www`) et ouvrir `http://localhost/touurnoi/`. Le fichier `.htaccess` (module `mod_rewrite`) envoie toutes les adresses vers `index.php`. Le site marche aussi dans un sous-dossier.
+**Avec MAMP** (Mac ou Windows) :
+
+1. Copier le dossier `touurnoi` dans le dossier `htdocs` de MAMP (`/Applications/MAMP/htdocs` sur Mac, `C:\MAMP\htdocs` sur Windows).
+2. Dans les réglages de MAMP, choisir une version de PHP **8.1 ou plus**, puis démarrer les serveurs.
+3. Ouvrir <http://localhost:8888/touurnoi/> (8888 est le port d'Apache par défaut dans MAMP).
+
+**Avec XAMPP ou WAMP** : même principe, le dossier dans `htdocs` (ou `www`), puis `http://localhost/touurnoi/`.
+
+Le fichier `.htaccess` (module `mod_rewrite`) envoie toutes les adresses vers `index.php` et bloque l'accès direct aux dossiers internes. Le projet a été testé avec le serveur intégré de PHP 8.3 et avec Apache 2.4 dans un sous-dossier, comme sous MAMP.
 
 ## Comptes de démonstration
 
@@ -62,7 +70,8 @@ model/               classes du diagramme UML (Utilisateur, Joueur, Tournoi, Ren
 DTO/                 données des formulaires et leurs règles de validation
 repository/          lecture et écriture des données (JsonStore = « base de données » en session)
 service/             règles métier : génération du tableau, avancement des joueurs, inscriptions
-view/                pages HTML (layout, partials, une vue par page)
+view/                pages HTML (layout, partials, une vue par page) : elles affichent seulement
+                     ce que le contrôleur leur passe, sans lire les données ni rien calculer
 assets/              CSS, JavaScript, polices, favicon
 data/                données fictives en JSON
 docs/                maquettes en HTML et captures (maquettes / application)
